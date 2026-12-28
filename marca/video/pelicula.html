@@ -1,0 +1,131 @@
+<!doctype html><meta charset="utf-8">
+<!-- Película de Copal, 25 s, 1920×1080, a 60 fps. Estilo «cardumen» con el punto que viaja de «evoca». voz.js: cada frase y sus palabras, en su segundo.
+     Desde marca/video: node rinde.mjs es|en salida.mp4 (sin sonido; la voz, la música y los efectos se unen después) -->
+<style>
+@font-face{font-family:IS;src:url(../../fonts/instrument-sans.woff2);font-weight:400 700}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#0e1110}
+body{font:600 60px/1 IS,sans-serif;letter-spacing:-.035em;color:#f3f5f4}
+.f,.m{position:absolute;inset:0;overflow:hidden}.m{perspective:1500px;transform-style:flat}.g{position:absolute;left:960px;top:540px;width:0;height:0;transform-style:preserve-3d}
+.tinta{background:radial-gradient(ellipse 60% 70% at 50% 45%,#2c2f2b,#151917 55%,#0a0c0b)}
+.resina{background:radial-gradient(ellipse 65% 75% at 50% 42%,#ffcb4d,#f5b21a 55%,#dd9606)}
+.hueso{background:radial-gradient(ellipse 65% 75% at 50% 42%,#fff,#f3f5f4 55%,#dde2e0)}
+.c{position:absolute;left:-150px;top:-187px;width:300px;height:375px;background:#000;border-radius:18px;overflow:hidden;box-shadow:0 26px 50px rgb(0 0 0/.38);backface-visibility:visible;will-change:transform}
+.c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c i{position:absolute;left:20px;top:20px;width:52px;height:52px;border-radius:50%;background:#f5b21a;border:14px solid #0e1110}
+.c b{position:absolute;inset:0;border:9px solid #f5b21a;border-radius:18px}
+.foto{position:absolute;overflow:hidden;border-radius:26px;box-shadow:0 60px 110px rgb(0 0 0/.42)}.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pan{position:absolute;overflow:hidden;border-radius:30px;background:#fff;box-shadow:0 60px 120px rgb(0 0 0/.45)}.pan img{position:absolute;left:0;top:0;width:100%}
+.et{position:absolute;padding:14px 22px 16px;border-radius:14px;font-size:34px;letter-spacing:-.02em;white-space:nowrap}
+#sub{position:absolute;left:0;right:0;top:922px;text-align:center;font-size:68px;white-space:nowrap}#sub span{display:inline-block;padding:8px 9px 14px;border-radius:14px}
+#gota{position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffe39a 0,#ffc23d 22%,#f5b21a 55%,#d48c00)}
+.sal{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:#f5b21a}
+#aro{position:absolute;border:10px solid #f5b21a;border-radius:50%;width:200px;height:200px;margin:-100px}
+#cur{position:absolute;left:0;top:0;width:86px;filter:drop-shadow(0 8px 12px rgb(0 0 0/.5))}
+</style><body>
+<div id="actos"></div>
+<div class="m" id="mundo"><div class="g"></div></div>
+<svg id="cur" viewBox="0 0 24 24"><path d="M4 2l15.5 11-7 1.2 4 7-3.2 1.6-3.8-7.2L4 20z" fill="#fff" stroke="#0e1110" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<div class="et" id="e0" style="background:#f3f5f4;color:#0e1110;left:960px;top:640px"></div>
+<div id="aro"></div><div id="sals"></div><div id="gota"></div>
+<div id="cierre" class="f"><svg id="logo" viewBox="0 0 432 118" style="position:absolute;left:480px;top:300px;width:960px;overflow:visible"><g transform="translate(0 9)"><path id="ce" fill="#0e1110" d="M34 0H72A24 24 0 0 1 96 24H42A18 18 0 0 0 24 42V58A18 18 0 0 0 42 76H96A24 24 0 0 1 72 100H34A34 34 0 0 1 0 66V34A34 34 0 0 1 34 0Z"/></g><g id="nom" fill="#0e1110"></g></svg>
+<div id="lema" style="position:absolute;left:0;right:0;top:655px;text-align:center;color:#0e1110;font-size:92px"></div><div id="url" style="position:absolute;left:0;right:0;top:812px;text-align:center;font-size:40px;font-weight:500;letter-spacing:-.015em;color:#5b6461"></div></div>
+<div id="sub"></div>
+<script src="fotos.js"></script><script src="voz.js"></script><script src="base.js"></script>
+<script>
+const TX = { es: { copia: 'Copia · 400 px', orig: 'Original · 4256 px', url: 'Extensión de Chrome · eyvercc.github.io/copal' }, en: { copia: 'Copy · 400 px', orig: 'Original · 4256 px', url: 'Chrome extension · eyvercc.github.io/copal' } }[LANG]
+const LI = VOZ[LANG], N = FOTOS.length, CAP = '../../docs/fuente/capturas/', TAU = Math.PI * 2, OUT = curva(.16, 1, .3, 1), IO = curva(.65, 0, .2, 1)
+// ── tiempos (la canción va a 120 bpm: medio segundo por golpe; el giro es el 8)
+const GOLPE = 8, FOTO = 10.5, VIDEO = 12, PAG = 13.5, BANCO = 15, RUEDA = 16.5, CLIC = 19, FIN = 20.75, DURA = 25
+const muelle_ = (x, r = 5, w = 11) => x <= 0 ? 0 : 1 - Math.exp(-r * x) * Math.cos(w * x)
+const mk = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.firstElementChild }
+const poner = (el, x, y, z = 0, rx = 0, ry = 0, rz = 0, s = 1) => { el.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateY(${ry}rad) rotateX(${rx}rad) rotateZ(${rz}rad) scale(${s})` }
+const ver = (el, o) => { el.style.display = o > .003 ? '' : 'none'; el.style.opacity = o }
+// ── actos: cada fondo se abre en círculo desde la gota y el anterior sigue vivo detrás
+const ACTOS = [['tinta', -9], ['resina', GOLPE], ['hueso', FOTO], ['tinta', VIDEO], ['resina', PAG], ['tinta', RUEDA], ['hueso', FIN]].map(([c, a], i) => { const el = mk(`<div class="f ${c}"></div>`); $('#actos').append(el); return { c, a, el } })
+const A = (i) => ACTOS[i].el, LEJOS = mk('<div class="m" id="lejos"><div class="g"></div></div>')
+A(0).innerHTML = `<div class="m"><div class="g"><div class="foto" id="w0" style="left:-600px;top:-338px;width:1200px;height:675px"><img src="${CAP}webb-original.webp"><img id="w1" src="${CAP}webb-400.webp"></div></div></div>`
+A(1).innerHTML = `<div class="m"><div class="g"><div class="foto" id="w2" style="left:-640px;top:-360px;width:1280px;height:720px"><img src="${CAP}webb-original.webp"></div></div></div><div class="et" id="e1" style="background:#0e1110;color:#f3f5f4;left:960px;top:700px">${TX.orig}</div>`
+A(2).innerHTML = `<div class="m"><div class="g"><div class="foto" id="ph" style="left:-580px;top:-400px;width:1160px;height:760px"><img src="fotos/ola-grande.webp"><b style="position:absolute;inset:0;border:12px solid #f5b21a;border-radius:26px" id="phb"></b></div></div></div>`
+A(3).innerHTML = `<div class="m"><div class="g"><div class="foto" id="vp" style="left:-840px;top:-400px;width:1100px;height:619px"><img src="${CAP}youtube-pagina.webp" style="width:1600px;height:1000px;left:-20px;top:-85px;object-fit:fill;max-width:none"></div><div class="pan" id="vi" style="left:350px;top:-480px;width:470px;height:895px"><img src="${CAP}youtube-panel.webp"><img id="vi2" src="${CAP}youtube-bajando.webp"></div></div></div>`
+A(5).innerHTML = `<div id="haz" style="position:absolute;inset:-300px;background:radial-gradient(ellipse 45% 40% at 50% 50%,rgb(245 178 26/.32),transparent)"></div>`
+// ── cartas
+const G = $('#mundo .g'), rnd = azar(77), S = FOTOS.map(() => [rnd(), rnd(), rnd(), rnd(), rnd()])
+const lugar = FOTOS.map((_, i) => i).sort((a, b) => S[a][4] - S[b][4]), donde = []; lugar.forEach((c, k) => { donde[c] = k })
+const CARTAS = FOTOS.map((f, i) => { const el = mk(`<div class="c"><img src="fotos/${f}.webp"><img src="fotos/${f}-mini.webp"><b></b><i></i></div>`); G.append(el); const [hi, lo] = el.querySelectorAll('img'); return { el, lo, hi, b: el.querySelector('b'), i: el.querySelector('i') } })
+const PANEL = mk(`<div class="pan" id="pz" style="left:-280px;top:-717px;width:560px;height:1067px"><img src="${CAP}lote-diez.webp"><img id="pz2" src="${CAP}lote-listo.webp"></div>`); G.append(PANEL)
+const LEJ = Array.from({ length: 44 }, (_, i) => { const el = mk(`<div class="c" style="box-shadow:none"><img src="fotos/${FOTOS[(i * 11) % N]}-mini.webp"></div>`); LEJOS.firstElementChild.append(el); return [el, rnd(), rnd(), rnd(), rnd()] })
+// poses: [x, y, z, rx, ry, rz, escala]
+const lluvia = (i, t) => { const [a, b, c, d] = S[i], z = -2600 + ((c * 3400 + (t - 5.6) * 1500) % 3400), an = a * TAU + t * .5, r = 420 + b * 900; return [Math.cos(an) * r, Math.sin(an) * r * .62, z, Math.sin(t + d * 9) * .4, Math.cos(t * .9 + a * 9) * .7, (d - .5) * .8, 1] }
+const muro = (i, t) => { const k = donde[i], c = k % 7 - 3, f = Math.floor(k / 7) - 2, an = c * .235; return [Math.sin(an) * 1400, f * 400 - (t - PAG) * 150 + 130, -(1 - Math.cos(an)) * -1400 - 330, 0, -an, 0, 1] }
+const cauce = (s) => [Math.sin(s * 2.1 + .6) * 820, Math.sin(s * 3.1) * 230 - 60, Math.cos(s * 2.1 + .6) * 520 - 260]
+const banco = (i, t) => { const k = lerp(donde[i], i, IO(P(t, 15.5, .8))), s = t - k * .042, q = cauce(s), n = cauce(s + .03), r = Math.atan2(n[2] - q[2], Math.abs(n[0] - q[0]) + 1); return [q[0], q[1] + ((i * 37) % 5 - 2) * 46, q[2] + ((i * 23) % 5 - 2) * 40, 0, r * .8 + Math.sin(t * 13 - k * .55) * .34, Math.sin(t * 6 - k * .4) * .09, .92] }
+const rueda = (i, t) => { const an = i / N * TAU + (t - RUEDA) * .62, z = Math.cos(an); return [Math.sin(an) * 1010, z * 250 - 60, z * 560 - 690, -.12, Math.sin(an) * .5, 0, 1.12] }
+// la C del logo, hecha con las propias cartas: centro del trazo a 960/432 de escala
+const LK = 960 / 432, puntoC = (u) => { const L = [[84, 12], [38, 12]], q = u * 5; let x, y; if (q < 1.5) { x = lerp(86, 38, q / 1.5); y = 12 } else if (q < 2.15) { const a = (q - 1.5) / .65 * Math.PI / 2; x = 38 - Math.sin(a) * 26; y = 38 - Math.cos(a) * 26 } else if (q < 2.85) { x = 12; y = lerp(38, 62, (q - 2.15) / .7) } else if (q < 3.5) { const a = (q - 2.85) / .65 * Math.PI / 2; x = 38 - Math.cos(a) * 26; y = 62 + Math.sin(a) * 26 } else { x = lerp(38, 86, (q - 3.5) / 1.5); y = 88 } return [x, y] }
+const letra = (i) => { const [x, y] = puntoC(i / (N - 1)); return [(x - 50) * 4.6, (y - 50) * 4.6 - 60, i * .6, 0, 0, Math.sin(i * 2.3) * .16, .31] }
+const mez = (a, b, k) => a.map((v, j) => lerp(v, b[j], k))
+function carta(i, t) {
+  const k = donde[i]
+  if (t >= 5.55 && t < GOLPE) return { p: lluvia(i, t), o: P(t, 5.6 + S[i][0] * .5, .4) * (1 - P(t, 7.3, .5) * .75), lo: 1 }
+  if (t < PAG || t >= DURA) return null
+  let p = mez([0, 0, 0, 0, S[i][0] * 3, S[i][1] * 4, .05], muro(i, t), muelle_(t - PAG - S[i][2] * .28, 6, 9)), marca = P(t, PAG + .55 + (k % 7) * .05 + Math.floor(k / 7) * .07, .12)
+  p = mez(p, banco(i, t), IO(P(t, BANCO - .35 + (k % 7) * .05, .85)))
+  p = mez(p, rueda(i, t), IO(P(t, RUEDA - .3 + i * .008, .95)))
+  if (t > CLIC) { const e = P(t, CLIC + .1 + i * .024, .62), q = entra(e), g = e * 2.4, x = p[0] * Math.cos(g) - p[2] * .5 * Math.sin(g); p = [lerp(x, 0, q), lerp(p[1], -60, q), lerp(p[2], -190, q), 0, p[4], g, lerp(.98, .08, q)]; if (e >= 1) p = null }
+  if (t >= FIN) { const e = P(t, FIN + .02 + i * .011, .55); p = e <= 0 ? null : mez([0, -60, 0, 0, 0, 3 + i, .05], letra(i), OUT(e)) }
+  return p && { p, o: 1 - P(t, 21.82, .12), lo: 0, m: marca * (1 - P(t, BANCO + .1, .3)), sinSombra: t >= FIN }
+}
+const SALS = Array.from({ length: 26 }, (_, i) => { const el = mk('<div class="sal"></div>'); $('#sals').append(el); return [el, rnd() * TAU, 300 + rnd() * 900, .4 + rnd()] })
+LI.forEach((l) => { l.w = l.texto.split(' ') }); let subK = -1
+$('#url').textContent = TX.url; $('#e0').textContent = TX.copia; const lema = LI[11]; $('#lema').innerHTML = lema.w.map((w) => `<span style="display:inline-block;margin:0 .11em">${w}</span>`).join('')
+window.DUR = DURA
+window.listo = fetch('../logo/copal.svg').then((r) => r.text()).then((s) => { $('#nom').innerHTML = [...new DOMParser().parseFromString(s, 'image/svg+xml').querySelectorAll('path')].slice(1).map((p) => p.outerHTML).join('') }).then(() => document.fonts.load('600 60px IS')).then(() => Promise.all([...document.images].map((i) => i.decode())))
+window.EVENTS = Object.entries({ GOLPE, FOTO, VIDEO, PAG, BANCO, RUEDA, CLIC, FIN }).map(([name, t]) => ({ name, t }))
+window.render = (t) => {
+  // gota: posición y radio
+  let x = 960, y = -200, r = 0, ap = 0
+  if (t >= 6.95 && t < GOLPE) { const k = entra(P(t, 7.25, .75)) ; y = lerp(-120, 480, k); r = 46; ap = -k * .25 }
+  if (t >= GOLPE && t < FOTO) { const k = P(t, 9.55, .5); y = lerp(1160, 540, OUT(k)); x = lerp(1500, 960, IO(P(t, 9.6, .8))); r = k > 0 ? 44 : 0 }
+  if (t >= FOTO && t < VIDEO) { const k = OUT(P(t, FOTO + .3, .5)), j = IO(P(t, VIDEO - .4, .4)); x = lerp(lerp(960, 462, k), 960, j); y = lerp(lerp(540, 222, k), 540, j); r = 44 }
+  if (t >= VIDEO && t < PAG) { const k = IO(P(t, VIDEO + .12, .5)), j = IO(P(t, PAG - .42, .4)); x = lerp(lerp(960, 1512, k), 960, j); y = lerp(lerp(540, 802, k), 540, j); r = 44 * (1 - .35 * Math.sin(Math.PI * P(t, VIDEO + .62, .24))) }
+  if (t >= PAG && t < CLIC + 2) { const k = P(t, 18.05, .65); r = k > 0 ? 34 : 0; x = lerp(1500, 1019, IO(k)); y = lerp(1180, 838, IO(k)); r *= 1 - .4 * Math.sin(Math.PI * P(t, CLIC - .1, .24)); const j = IO(P(t, 20.15, .5)); x = lerp(x, 960, j); y = lerp(y, 480, j); r = lerp(r, 44, j) }
+  if (t >= FIN) r = 0
+  const CX = 480 + 62 * LK, CY = 300 + 59 * LK
+  if (t >= 21.35) { const k = P(t, 21.35, .62), b = k < .55 ? (k / .55) ** 2 : 1 - .16 * Math.sin(Math.PI * (k - .55) / .45); x = CX; y = lerp(-80, CY, b); r = 16 * LK }
+  $('#gota').style.transform = `translate(${x}px,${y}px) scale(${r / 100 * (1 + ap * .4)},${r / 100 * (1 - ap)})`; ver($('#gota'), r > 0 ? 1 : 0)
+  // actos
+  const de = [0, [960, 480], [960, 540], [960, 540], [960, 540], [960, 440], [960, 480]]
+  let act = 0; ACTOS.forEach((a, i) => { if (t >= a.a) act = i })
+  ACTOS.forEach((a, i) => { const k = i ? curva(.5, 0, .2, 1)(P(t, a.a - .02, .5)) : 1; a.el.style.display = i === act || (i === act - 1 && t < ACTOS[act].a + .5) ? '' : 'none'; a.el.style.clipPath = k < 1 ? `circle(${40 + k * 1250}px at ${de[i][0]}px ${de[i][1]}px)` : 'none' })
+  const cor = P(t, ACTOS[act].a, .5), ar = $('#aro'); ver(ar, act && act < 6 && cor < 1 ? 1 - cor : 0); if (act) ar.style.transform = `translate(${de[act][0]}px,${de[act][1]}px) scale(${.4 + curva(.5, 0, .2, 1)(cor) * 12.5})`; ar.style.borderColor = ACTOS[act].c === 'resina' ? '#fff3cf' : '#f5b21a'; ar.style.borderWidth = 10 / (1 + cor * 5) + 'px'
+  // A · la foto; se intenta guardar; sale borrosa, pequeña
+  ver($('#e0'), 0)
+  if (act <= 1) {
+    const tir = IO(P(t, 2.05, .5)), gi = IO(P(t, 3.2, .55)), pe = OUT(P(t, 4.72, .6)), s = lerp(lerp(1.04 + .02 * t, .92, gi), .164, pe)
+    poner($('#w0'), Math.sin(t * .8) * 14 + tir * 90 * (1 - gi), lerp(-70, -60, pe) + tir * 60 * (1 - gi), 0, .06 * Math.sin(t * .9) * (1 - pe), (-.26 + t * .09) * (1 - gi) + gi * TAU * (1 - pe * 0) , tir * .05 * (1 - gi) * (1 - pe), s)
+    $('#w1').style.opacity = gi > .5 ? 1 : 0; $('#w0').style.borderRadius = lerp(26, 60, pe) + 'px'
+    const e = $('#e0'); ver(e, OUT(P(t, 5.0, .3)) * (1 - P(t, 7.2, .3))); e.style.transform = `translate(-50%,-70px) scale(${.8 + .2 * OUT(P(t, 5, .35))})`
+  }
+  ver($('#cur'), P(t, 1.2, .2) * (1 - P(t, 3.1, .2))); { const k = IO(P(t, 1.25, .7)), j = IO(P(t, 2.05, .5)); $('#cur').style.transform = `translate(${lerp(1720, 1180, k) + j * 100}px,${lerp(980, 560, k) + j * 62}px) scale(${1 - .18 * P(t, 1.98, .08) + .18 * P(t, 2.75, .1)})` }
+  // B · el original
+  if (act === 1 || act === 2) { const k = muelle_(t - GOLPE, 6.5, 9); poner($('#w2'), 0, -50, 0, .1 * (1 - k) + .035 * Math.sin(t * 1.3), .16 * Math.sin((t - 8) * .9 + .3), 0, lerp(.16, 1, k) + (t - 8) * .018); const e = $('#e1'), o = OUT(P(t, 9.3, .35)); ver(e, o); e.style.transform = `translate(-50%,${70 - o * 20}px) scale(${.8 + .2 * o})` }
+  SALS.forEach(([el, a, d, m]) => { const k = P(t, GOLPE, .9 * m), q = OUT(k); ver(el, t >= GOLPE && k < 1 ? 1 : 0); el.style.transform = `translate(${960 + Math.cos(a) * d * q}px,${480 + Math.sin(a) * d * q * .7 + k * k * 260}px) scale(${m * 1.5 * (1 - k)})`; el.style.background = '#fff0c2' })
+  // C · una foto
+  if (act === 2 || act === 3) { const k = muelle_(t - FOTO - .02, 7, 9); poner($('#ph'), 0, 0, 0, .05 * Math.sin(t * 2), lerp(-.9, -.1, k) + (t - FOTO) * .1, 0, lerp(.1, 1, k)); ver($('#phb'), P(t, FOTO + .72, .08)) }
+  // D · un vídeo
+  if (act === 3 || act === 4) { const k = muelle_(t - VIDEO, 7, 8), k2 = muelle_(t - VIDEO - .1, 7, 8); poner($('#vp'), lerp(-300, 0, k), 0, lerp(-900, 0, k), 0, lerp(1.1, .13, k) - (t - VIDEO) * .03, 0, 1); poner($('#vi'), lerp(900, 0, k2), 0, 0, 0, lerp(-1.2, 0, k2), 0, 1); ver($('#vi2'), P(t, VIDEO + .78, .08)) }
+  // cartas
+  CARTAS.forEach((c, i) => { const q = carta(i, t); if (!q || q.o <= 0) return ver(c.el, 0); ver(c.el, q.o); poner(c.el, ...q.p); c.lo.style.opacity = q.lo; c.hi.style.opacity = q.sinSombra ? 1 : clamp(1.15 + q.p[2] / 1700, .3, 1); ver(c.b, q.m || 0); ver(c.i, q.m || 0) ; c.el.style.boxShadow = q.sinSombra ? '0 0 0 5px #fff' : '' })
+  LEJ.forEach(([el, a, b, c, d]) => { const y0 = ((b + t * .02 * (.5 + c)) % 1) * 3400 - 1700; poner(el, (a - .5) * 6200, y0, -2300 - c * 1100, d - .5, Math.sin(t * .6 + a * 9) * .8, (c - .5) * .8 + t * .08, 1) })
+  { const h = ACTOS[act].c === 'tinta' ? A(act) : t < ACTOS[act].a + .5 && ACTOS[act - 1].c === 'tinta' ? A(act - 1) : null; if (h && LEJOS.parentElement !== h) h.prepend(LEJOS) }
+  ver(LEJOS, act === 6 ? 0 : ACTOS[act].c === 'tinta' ? .3 * (act === 3 ? .6 : 1) * (act === 0 ? 1 - P(t, 7, .4) : P(t, ACTOS[act].a + .2, .4)) : 0)
+  // F · un clic
+  { const k = muelle_(t - 17.95, 6, 8), f = entra(P(t, 20.2, .5)), pu = Math.sin(Math.PI * P(t, CLIC - .05, .3)); ver(PANEL, t >= 17.95 && t < FIN ? 1 : 0); poner(PANEL, 0, lerp(1100, 0, k) + f * 120, 0, 0, (1 - k) * .5 + Math.sin((t - CLIC) * 1.6) * .07, f * .3, lerp(1 - pu * .025, .02, f)); $('#pz2').style.opacity = P(t, 19.75, .1) }
+  // G · logo
+  { ver($('#cierre'), t >= FIN ? 1 : 0); const c = $('#ce'), n = $('#nom'); ver(c, P(t, 21.66, .14)); const j = IO(P(t, 22, .5)), e = lerp(4.6 / LK, 1, j); c.setAttribute('transform', `translate(${lerp(216 - 50 * e, 0, j)} ${lerp(81 - 9 - 50 * e, 0, j)}) scale(${e})`); ver(n, OUT(P(t, 22.33, .3))); n.setAttribute('transform', `translate(${lerp(-40, 0, OUT(P(t, 22.28, .55)))} 0)`)
+    ;[...$('#lema').children].forEach((s, i) => { const q = OUT(P(t, lema.p[i] - .06, .45)); s.style.opacity = q; s.style.transform = `translateY(${(1 - q) * 46}px)` }); ver($('#url'), OUT(P(t, 23.3, .5))) }
+  if (t >= 21.35) { const j = IO(P(t, 22, .5)), k = P(t, 21.35, .5), b = k < .62 ? (k / .62) ** 2 : 1 - .1 * Math.sin(Math.PI * (k - .62) / .38); x = lerp(960 + 12 * 4.6, CX, j); y = lerp(lerp(-120, 480, b), CY, j); r = 16 * lerp(4.6, LK, j); $('#gota').style.transform = `translate(${x}px,${y}px) scale(${r / 100})` }
+  // subtítulo
+  const q = LI.findIndex((l, i) => i < 10 && t >= l.t - .05 && t < Math.min(l.fin + .45, (LI[i + 1]?.t ?? 99) - .05)), sb = $('#sub'); ver(sb, q < 0 ? 0 : 1)
+  if (q >= 0) { const l = LI[q]; if (subK !== q) { subK = q; sb.innerHTML = `<div>${l.w.map((w) => `<span>${w.replace('*', '')}</span>`).join('')}</div>`; sb.firstElementChild.style.cssText = q === 8 ? 'display:inline-block;background:#f3f5f4;padding:14px 22px;border-radius:26px;box-shadow:0 20px 50px rgb(0 0 0/.35)' : '' } const pil = q === 8, osc = !pil && ACTOS[act].c === 'tinta'; sb.style.color = osc ? '#f3f5f4' : '#0e1110'; const cierra = 1 - P(t, l.fin + .3, .15); if (pil) sb.style.opacity = P(t, l.t - .05, .12) * cierra; [...sb.firstElementChild.children].forEach((s, i) => { const e = OUT(P(t, l.p[i] - .06, .28)); s.style.opacity = e * cierra; s.style.transform = `translateY(${(1 - e) * 34}px) rotate(${(1 - e) * 5}deg)`; const cl = l.w[i].includes('*') && t > l.p[i] + .12; s.style.background = cl ? (osc ? '#f5b21a' : '#0e1110') : 'none'; s.style.color = cl ? (osc ? '#0e1110' : '#f3f5f4') : '' }) }
+}
+</script>

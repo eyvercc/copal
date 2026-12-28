@@ -292,7 +292,8 @@ Copal tiene licencia [MIT](LICENSE).
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) y [ffmpeg](https://ffmpeg.org/) para el vídeo. Los descarga el instalador; no están en este repositorio.
 - Instrument Sans es una fuente abierta ([SIL OFL](fonts/OFL-instrument-sans.txt)).
 - La barra de vidrio de la web usa `svgGlass` de Liquid Glass ([MIT](docs/licencias/liquid-glass-MIT.txt)).
-- Las capturas son reales, de páginas públicas: Wikipedia (foto de un pavo real de Wilfredo Rodríguez, CC0), el canal de Blender en YouTube y fotos de Islandia de [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Commons:Featured_pictures/Places/Natural/Iceland), de Chmee2 (CC BY 3.0), Ira Goldstein (CC BY-SA 3.0), Jakub Hałun (CC BY 4.0), Martin Falbisoner (CC BY-SA 4.0), Roger McLassus (CC BY-SA 3.0), ThibautRe (CC BY-SA 4.0), Bar Harel (CC BY-SA 4.0), Villy Fink Isaksen (CC BY-SA 4.0). Las demás fotos de la web y del vídeo son de dominio público.
+- Las capturas son reales, de páginas públicas: Wikipedia (foto de un pavo real de Wilfredo Rodríguez, CC0), el canal de Blender en YouTube y fotos de Islandia de [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Commons:Featured_pictures/Places/Natural/Iceland), de Chmee2 (CC BY 3.0), Ira Goldstein (CC BY-SA 3.0), Jakub Hałun (CC BY 4.0), Martin Falbisoner (CC BY-SA 4.0), Roger McLassus (CC BY-SA 3.0), ThibautRe (CC BY-SA 4.0), Bar Harel (CC BY-SA 4.0), Villy Fink Isaksen (CC BY-SA 4.0). Las demás fotos de la web y del vídeo son de dominio público o CC0.
+- Música del vídeo: [Magnitude](https://freemusicarchive.org/music/beat-mekanik/single/magnitude-1/), de Beat Mekanik ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), editada y mezclada. La voz está generada con IA.
 
 ## Historial de estrellas
 

@@ -294,7 +294,8 @@ Copal is licensed under [MIT](LICENSE).
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https://ffmpeg.org/) for video. The installer downloads them; they are not in this repository.
 - Instrument Sans is an open font ([SIL OFL](fonts/OFL-instrument-sans.txt)).
 - The glass bar on the website uses `svgGlass` from Liquid Glass ([MIT](docs/licencias/liquid-glass-MIT.txt)).
-- Screenshots are real captures of public pages: Wikipedia (photo of a peacock by Wilfredo Rodríguez, CC0), the Blender channel on YouTube and Iceland photos from [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Commons:Featured_pictures/Places/Natural/Iceland) by Chmee2 (CC BY 3.0), Ira Goldstein (CC BY-SA 3.0), Jakub Hałun (CC BY 4.0), Martin Falbisoner (CC BY-SA 4.0), Roger McLassus (CC BY-SA 3.0), ThibautRe (CC BY-SA 4.0), Bar Harel (CC BY-SA 4.0), Villy Fink Isaksen (CC BY-SA 4.0). The other photos on the website and in the video are in the public domain.
+- Screenshots are real captures of public pages: Wikipedia (photo of a peacock by Wilfredo Rodríguez, CC0), the Blender channel on YouTube and Iceland photos from [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Commons:Featured_pictures/Places/Natural/Iceland) by Chmee2 (CC BY 3.0), Ira Goldstein (CC BY-SA 3.0), Jakub Hałun (CC BY 4.0), Martin Falbisoner (CC BY-SA 4.0), Roger McLassus (CC BY-SA 3.0), ThibautRe (CC BY-SA 4.0), Bar Harel (CC BY-SA 4.0), Villy Fink Isaksen (CC BY-SA 4.0). The other photos on the website and in the video are in the public domain or CC0.
+- Video music: [Magnitude](https://freemusicarchive.org/music/beat-mekanik/single/magnitude-1/) by Beat Mekanik ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), edited and mixed. The voice-over is AI-generated.
 
 ## Star History
 

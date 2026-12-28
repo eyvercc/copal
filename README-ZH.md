@@ -25,7 +25,7 @@
 </div>
 
 <p align="center">
-  <img src=".github/banner-zh.png" alt="Copal" width="100%">
+  <img src=".github/banner-en.png" alt="Copal" width="100%">
 </p>
 
 ## 为什么选择 Copal
@@ -95,7 +95,7 @@ Copal 是一个带 **侧边栏** 的 Chrome 扩展。点击图标或按 `Alt+Shi
 ## 截图
 
 <p align="center">
-  <img src="docs/imagenes/portada-zh.png" alt="Copal：留住原件。面板中按播放量排序的频道视频，以及在 YouTube 打开的视频" width="100%">
+  <img src="docs/imagenes/portada-en.png" alt="Copal：留住原件。面板中按播放量排序的频道视频，以及在 YouTube 打开的视频" width="100%">
 </p>
 
 <p align="center">
@@ -104,12 +104,12 @@ Copal 是一个带 **侧边栏** 的 Chrome 扩展。点击图标或按 `Alt+Shi
 </p>
 
 <p align="center">
-  <img src="docs/imagenes/pantallas-zh.png" alt="三个真实场景：Wikimedia Commons 的整个页面、按播放量排序的 YouTube 频道、Wikipedia 上打开的照片" width="100%">
+  <img src="docs/imagenes/pantallas-en.png" alt="三个真实场景：Wikimedia Commons 的整个页面、按播放量排序的 YouTube 频道、Wikipedia 上打开的照片" width="100%">
 </p>
 
 <p align="center">
-  <a href="marca/video/copal-zh.mp4"><img src="marca/video/copal-zh.webp" alt="观看视频" width="100%"></a>
-  <br><a href="marca/video/copal-zh.mp4">▶ 观看视频</a>
+  <a href="marca/video/copal-en.mp4"><img src="marca/video/copal-en.webp" alt="观看视频" width="100%"></a>
+  <br><a href="marca/video/copal-en.mp4">▶ 观看视频（英文）</a>
 </p>
 
 ## 已保存
@@ -260,7 +260,7 @@ node --test test/
 标志是一个开口的 **C**，里面保存着东西。Copal（柯巴脂）是一种树脂，能完整保存被它包裹的一切；扩展对原始文件做同样的事。圆点就是面板在每个选中文件上的标记。
 
 <p align="center">
-  <img src="docs/imagenes/paleta-zh.png" alt="Copal 调色板：树脂、墨、深琥珀、灰、线、雾和白" width="760">
+  <img src="docs/imagenes/paleta-en.png" alt="Copal 调色板：树脂、墨、深琥珀、灰、线、雾和白" width="760">
 </p>
 
 - **文件**：[标志与图形](./marca/logo)（SVG 和 PNG，浅色、深色与单色）、[设计变量](./marca/tokens)（CSS 和 DTCG）、[品牌指南（PDF，西班牙文）](./marca/manual/copal-guia.pdf)和三种尺寸的[广告图](./docs/imagenes/anuncios)。
@@ -294,7 +294,8 @@ Copal 采用 [MIT](LICENSE) 许可证。
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) 和 [ffmpeg](https://ffmpeg.org/) 用于视频，由安装程序下载，不包含在本仓库中。
 - Instrument Sans 是开源字体（[SIL OFL](fonts/OFL-instrument-sans.txt)）。
 - 网站的玻璃导航栏使用 Liquid Glass 的 `svgGlass`（[MIT](docs/licencias/liquid-glass-MIT.txt)）。
-- 截图均为公开页面的真实截图：Wikipedia（Wilfredo Rodríguez 拍摄的孔雀照片，CC0）、YouTube 上的 Blender 频道，以及 [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Commons:Featured_pictures/Places/Natural/Iceland) 的冰岛照片，作者：Chmee2 (CC BY 3.0), Ira Goldstein (CC BY-SA 3.0), Jakub Hałun (CC BY 4.0), Martin Falbisoner (CC BY-SA 4.0), Roger McLassus (CC BY-SA 3.0), ThibautRe (CC BY-SA 4.0), Bar Harel (CC BY-SA 4.0), Villy Fink Isaksen (CC BY-SA 4.0)。网站和视频中的其他照片属于公有领域。
+- 截图均为公开页面的真实截图：Wikipedia（Wilfredo Rodríguez 拍摄的孔雀照片，CC0）、YouTube 上的 Blender 频道，以及 [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Commons:Featured_pictures/Places/Natural/Iceland) 的冰岛照片，作者：Chmee2 (CC BY 3.0), Ira Goldstein (CC BY-SA 3.0), Jakub Hałun (CC BY 4.0), Martin Falbisoner (CC BY-SA 4.0), Roger McLassus (CC BY-SA 3.0), ThibautRe (CC BY-SA 4.0), Bar Harel (CC BY-SA 4.0), Villy Fink Isaksen (CC BY-SA 4.0)。网站和视频中的其他照片属于公有领域或采用 CC0。
+- 视频配乐：Beat Mekanik 的 [Magnitude](https://freemusicarchive.org/music/beat-mekanik/single/magnitude-1/)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），经剪辑和混音。旁白为 AI 生成的语音。
 
 ## Star 历史
 

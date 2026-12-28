@@ -1,0 +1,1 @@
+const FOTOS = ["machu", "medusas", "pluton", "sol", "emir", "lechera", "jupiter", "perla", "beso", "cafe", "webb", "orquideas", "ranas", "girasoles", "tilos", "flor", "mandelbrot", "impresion", "colibri", "ola", "cangrejo", "polillas", "almendro", "nenufares", "nieve", "columbia", "noche", "caminante", "tierra", "pilares", "luna", "carina", "fuji", "fuegos", "aldrin"]
