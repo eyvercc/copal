@@ -13,7 +13,7 @@
 
   <p>
     <a href="https://eyvercc.github.io/copal/">网站</a> ·
-    <a href="https://github.com/eyvercc/copal/releases/latest">下载</a> ·
+    <a href="https://github.com/eyvercc/copal/releases/latest/download/copal.zip">下载</a> ·
     <a href="#功能">功能</a> ·
     <a href="#安装">安装</a> ·
     <a href="#使用">使用</a> ·
@@ -140,7 +140,7 @@ Copal 是一个带 **侧边栏** 的 Chrome 扩展。点击图标或按 `Alt+Shi
 <details open>
 <summary><b>Chrome、Edge、Brave 和 Chromium</b></summary>
 
-1. 从[最新版本](https://github.com/eyvercc/copal/releases/latest)下载 `copal.zip` 并解压到一个会长期保留的文件夹（或克隆本仓库）。
+1. 下载 [**copal.zip**](https://github.com/eyvercc/copal/releases/latest/download/copal.zip)（始终为最新版本） 并解压到一个会长期保留的文件夹（或克隆本仓库）。
 2. 打开 `chrome://extensions` 并开启 **开发者模式**。
 3. **加载已解压的扩展程序** → 选择解压后的文件夹。
 4. 会自动打开一个标签页，引擎安装程序已下载好。运行一次即可：在 Linux 和 macOS 上粘贴页面显示的命令，在 Windows 上双击。大约需要一分钟，完成后扩展会自动继续。
@@ -161,6 +161,10 @@ Copal 是一个带 **侧边栏** 的 Chrome 扩展。点击图标或按 `Alt+Shi
 重新安装引擎：*Ajustes → Motor de vídeo → Instalar o reparar*，或运行 `sh motor/instalar.sh`（Windows 上为 `motor\instalar.bat`）。
 
 </details>
+
+所有版本及各版本的更新内容见 [Releases](https://github.com/eyvercc/copal/releases)。如要校验下载的文件，请与 `SHA256SUMS.txt` 对比：`sha256sum --check --ignore-missing SHA256SUMS.txt`。
+
+更新时，用新 ZIP 中的文件替换文件夹里的文件，然后在 `chrome://extensions` 中点击重新加载。已保存的内容会保留。
 
 ## 使用
 
@@ -279,7 +283,7 @@ node --test test/
 
 ## 参与贡献
 
-发现 Copal 在某个网页上有遗漏？请[提交 issue](https://github.com/eyvercc/copal/issues) 并附上网址。欢迎提交 pull request，提交前请先运行单元测试。
+发现 Copal 在某个网页上有遗漏？请[提交 issue](https://github.com/eyvercc/copal/issues) 并附上网址。欢迎提交 pull request，提交前请先运行单元测试。具体方法见 [Contributing](CONTRIBUTING.md)（英文）。如要报告安全漏洞，请按照[安全政策](SECURITY.md)私下提交，切勿公开发 issue。
 
 ## 许可证
 

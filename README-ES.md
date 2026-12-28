@@ -13,7 +13,7 @@
 
   <p>
     <a href="https://eyvercc.github.io/copal/">Web</a> ·
-    <a href="https://github.com/eyvercc/copal/releases/latest">Descargar</a> ·
+    <a href="https://github.com/eyvercc/copal/releases/latest/download/copal.zip">Descargar</a> ·
     <a href="#funciones">Funciones</a> ·
     <a href="#instalación">Instalación</a> ·
     <a href="#uso">Uso</a> ·
@@ -140,7 +140,7 @@ En YouTube, el botón de voz ofrece las pistas del creador, automáticas y las t
 <details open>
 <summary><b>Chrome, Edge, Brave y Chromium</b></summary>
 
-1. Descarga `copal.zip` de la [última versión](https://github.com/eyvercc/copal/releases/latest) y descomprímelo en una carpeta que vayas a conservar (o clona este repositorio).
+1. Descarga [**copal.zip**](https://github.com/eyvercc/copal/releases/latest/download/copal.zip), siempre la última versión, y descomprímelo en una carpeta que vayas a conservar (o clona este repositorio).
 2. Abre `chrome://extensions` y activa **Modo de desarrollador**.
 3. **Cargar descomprimida** → elige la carpeta descomprimida.
 4. Se abre sola una pestaña con el instalador del motor ya descargado. Ejecútalo una vez: en Linux y macOS, pega la orden que te enseña; en Windows, doble clic. Tarda cerca de un minuto y la extensión sigue sola al terminar.
@@ -161,6 +161,10 @@ Si vienes de Keepit (el nombre anterior): carga la carpeta nueva. Conserva el id
 Para reinstalar el motor: *Ajustes → Motor de vídeo → Instalar o reparar*, o `sh motor/instalar.sh` (en Windows, `motor\instalar.bat`).
 
 </details>
+
+Todas las versiones, con las novedades de cada una, están en [Releases](https://github.com/eyvercc/copal/releases). Para comprobar una descarga, compárala con `SHA256SUMS.txt`: `sha256sum --check --ignore-missing SHA256SUMS.txt`.
+
+Para actualizar, cambia los archivos de la carpeta por los del ZIP nuevo y pulsa recargar en `chrome://extensions`. Lo que tengas guardado se queda.
 
 ## Uso
 
@@ -277,7 +281,7 @@ El símbolo es una **C** abierta que guarda algo dentro. El copal es una resina 
 
 ## Contribuir
 
-¿Hay una página donde a Copal se le escapa algo? [Abre un issue](https://github.com/eyvercc/copal/issues) con su dirección. Los pull requests son bienvenidos; pasa antes las pruebas unitarias.
+¿Hay una página donde a Copal se le escapa algo? [Abre un issue](https://github.com/eyvercc/copal/issues) con su dirección. Los pull requests son bienvenidos; pasa antes las pruebas unitarias. Cómo hacerlo está en [Contributing](CONTRIBUTING.md) (en inglés). Para avisar de una vulnerabilidad, sigue la [política de seguridad](SECURITY.md): en privado, nunca en un issue.
 
 ## Licencia
 

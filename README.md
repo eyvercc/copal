@@ -13,7 +13,7 @@
 
   <p>
     <a href="https://eyvercc.github.io/copal/">Website</a> ·
-    <a href="https://github.com/eyvercc/copal/releases/latest">Download</a> ·
+    <a href="https://github.com/eyvercc/copal/releases/latest/download/copal.zip">Download</a> ·
     <a href="#features">Features</a> ·
     <a href="#installation">Installation</a> ·
     <a href="#usage">Usage</a> ·
@@ -140,7 +140,7 @@ On YouTube, the voice button offers creator captions, automatic captions and ava
 <details open>
 <summary><b>Chrome, Edge, Brave and Chromium</b></summary>
 
-1. Download `copal.zip` from the [latest release](https://github.com/eyvercc/copal/releases/latest) and unzip it in a folder you will keep (or clone this repository).
+1. Download [**copal.zip**](https://github.com/eyvercc/copal/releases/latest/download/copal.zip), always the latest version, and unzip it in a folder you will keep (or clone this repository).
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. **Load unpacked** → pick the unzipped folder.
 4. A tab opens by itself with the engine installer already downloaded. Run it once: on Linux and macOS, paste the command it shows; on Windows, double-click. It takes about a minute and the extension carries on by itself.
@@ -161,6 +161,10 @@ Coming from Keepit (the previous name)? Load the new folder. It keeps the same I
 To reinstall the engine: *Ajustes → Motor de vídeo → Instalar o reparar*, or `sh motor/instalar.sh` (on Windows, `motor\instalar.bat`).
 
 </details>
+
+All the versions, with what is new in each one, are in [Releases](https://github.com/eyvercc/copal/releases). To check a download, compare it with `SHA256SUMS.txt`: `sha256sum --check --ignore-missing SHA256SUMS.txt`.
+
+To update, replace the files in the folder with the ones of the new ZIP and press reload in `chrome://extensions`. What you have saved stays.
 
 ## Usage
 
@@ -279,7 +283,7 @@ The symbol is an open **C** that keeps something inside. Copal is a resin that p
 
 ## Contributing
 
-Found a page where Copal misses something? [Open an issue](https://github.com/eyvercc/copal/issues) with its address. Pull requests are welcome; run the unit tests first.
+Found a page where Copal misses something? [Open an issue](https://github.com/eyvercc/copal/issues) with its address. Pull requests are welcome; run the unit tests first. How to do it is in [Contributing](CONTRIBUTING.md). To report a vulnerability, follow the [security policy](SECURITY.md): in private, never in an issue.
 
 ## License
 
