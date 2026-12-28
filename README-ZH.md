@@ -1,116 +1,116 @@
-<p align="center">
-  <img src="./.github/banner-zh.png" alt="Copal" width="100%">
-</p>
+<div align="center">
+  <img src="marca/logo/icono.svg" alt="Copal" width="96">
+  <h1>Copal</h1>
+  <p><strong>留住原件。</strong></p>
+  <p>一个 Chrome 扩展，以最佳画质保存任意网页上的照片、GIF 和视频，可逐个保存，也可将整页打包为 ZIP。无需账号，没有自己的服务器，也没有统计。</p>
+  <p>Copal 的旧名称是 Keepit。</p>
+
+  <p>
+    <a href="https://github.com/eyvercc/copal/releases/latest"><img src="https://img.shields.io/github/v/release/eyvercc/copal?style=flat-square&color=f5b21a" alt="最新版本"></a>
+    <img src="https://img.shields.io/badge/platform-Chrome%20%7C%20Edge%20%7C%20Brave-333?style=flat-square" alt="平台">
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/eyvercc/copal?style=flat-square&color=333" alt="许可证: MIT"></a>
+  </p>
+
+  <p>
+    <a href="https://eyvercc.github.io/copal/">网站</a> ·
+    <a href="https://github.com/eyvercc/copal/releases/latest">下载</a> ·
+    <a href="#功能">功能</a> ·
+    <a href="#安装">安装</a> ·
+    <a href="#使用">使用</a> ·
+    <a href="#从源码构建">从源码构建</a> ·
+    <a href="https://github.com/eyvercc/copal/issues">问题反馈</a>
+  </p>
+
+  <p><sub><a href="README.md">English</a> · <a href="README-ES.md">Español</a> · 中文</sub></p>
+</div>
 
 <p align="center">
-  <b>留住原件。</b><br>
-  <i>任何网页上的照片、GIF 和视频，以最佳画质保存。</i><br>
-  <sub>版本 5.0.1 · <a href="https://github.com/eyvercc/copal/releases/latest">下载</a> · <a href="https://eyvercc.github.io/p/copal/">网站</a> · <a href="https://github.com/eyvercc/copal/issues">报告问题</a></sub>
+  <img src=".github/banner-zh.png" alt="Copal" width="100%">
 </p>
 
-<p align="center">
-  <a href="#功能">功能</a> ·
-  <a href="#品牌">品牌</a> ·
-  <a href="#技术栈">技术栈</a> ·
-  <a href="#安装">安装</a>
-</p>
+## 为什么选择 Copal
 
-<p align="center"><sub><a href="README.md">English</a> · <a href="README-ES.md">Español</a> · 中文</sub></p>
+网页通常只显示缩小后的照片，而流媒体视频没有可直接保存的文件。Copal 会请求原始文件，把页面上的全部内容集中到一个面板，并下载你勾选的项目。
 
-<p align="center">
-  <img src="./docs/imagenes/portada-zh.png" alt="Copal：留住原件。面板中按播放量排序的频道视频，以及在 YouTube 打开的视频" width="900">
-</p>
+| | Copal | 右键另存为 | 单独使用 yt-dlp |
+| --- | --- | --- | --- |
+| 页面显示缩小版时获取原图 | **可以** | 不行，只保存缩小版 | 专为视频设计 |
+| 整页内容存成一个 ZIP | **可以** | 一次一个文件 | 不行 |
+| 流媒体视频（HLS 和 DASH） | **可以** | 不行 | 可以 |
+| 按播放量或点赞为主页内容排序 | **可以** | 不行 | 只能筛选 |
+| 使用方式 | 页面旁的面板 | 每个文件的右键菜单 | 终端命令 |
 
-<p align="center">
-  <img src="./docs/imagenes/demo.gif" alt="Copal 面板在 Wikimedia Commons 图库中：筛选 JPG、选中十张并存成 ZIP" width="400">
-  <br><sub>真实录制：来自 Wikimedia Commons 的十个原始文件，122 MB，存成一个 ZIP。</sub>
-</p>
+<sub>Copal 并不取代 yt-dlp：它正是 Copal 处理视频的引擎。在一次真实操作中，来自 Wikimedia Commons 的十个原始文件（122 MB）存成了一个 ZIP。</sub>
+
+## 目录
+
+- [为什么选择 Copal](#为什么选择-copal)
+- [功能](#功能)
+- [截图](#截图)
+- [已保存](#已保存)
+- [安装](#安装)
+- [使用](#使用)
+- [从源码构建](#从源码构建)
+- [品牌](#品牌)
+- [说明](#说明)
+- [参与贡献](#参与贡献)
+- [许可证](#许可证)
+- [致谢](#致谢)
+- [Star 历史](#star-历史)
 
 ## 功能
 
 Copal 是一个带 **侧边栏** 的 Chrome 扩展。点击图标或按 `Alt+Shift+A` 打开后，它会列出当前标签页的图片、GIF 和视频，**先列出此刻已打开且可见的内容**，一键即可下载。它在你的浏览器中运行，没有自己的服务器，无需账号，也没有统计。界面为西班牙语。
 
-<p align="center">
-  <img src="./docs/imagenes/pantallas-zh.png" alt="三个真实场景：Wikimedia Commons 的整个页面、按播放量排序的 YouTube 频道、Wikipedia 上打开的照片" width="900">
-</p>
-
-### 使用
-
+**查找内容**
 - **屏幕上（默认）**：**Lo que estás viendo**（你正在看的）显示遮住页面中心的内容：Instagram 短视频或轮播的预览、Wikipedia 的图片查看器、YouTube 播放器。它默认已勾选。**También en pantalla**（屏幕上的其他内容）列出其余可见内容。
 - **整个页面**（*Cargar más → Toda la página*）：Copal 会替你滚动到底；你自己滚动时，它也会记住出现过的内容，即使网站已将其从页面移除。然后按 **Descargar** 保存整批文件。
 - **Reels、Shorts 和视频**（*Cargar más*）：在个人主页、其 reels 标签页或平台的 reels 栏目中，加载最新的 50、100、200 或 500 条，或整个页面。然后按播放量、点赞、日期或时长排序，并用 *Duración* 只保留某个时长区间。支持 Instagram、TikTok、YouTube、X、Facebook、Threads 和 Pinterest。
-- **截图**（*Capturar*）：把打开的页面从头到尾保存为 PNG、JPG 或 PDF，页面在内部容器中滚动时也可以。
-- **整个网站**（*Sitio entero, con sus archivos*）：给出一个网址，Copal 会在一个窗口中打开最多 50 个页面，逐页滚动到底，并为每页保存一个 ZIP：完整截图、按版块整理的原始图片和视频、字体、代码，以及记录每个文件来源的索引。滚动驱动的场景单独存放：十二个停靠点、每处的变化、完整的图像序列，以及可播放它们的页面。
-- **文件名**：ZIP 和截图以页面网址命名，也可改用窗口标题（*Ajustes*）。
 - **筛选**：En pantalla（屏幕上）· Todo（全部）· Imágenes（图片）· GIF · Vídeo（视频）。**Filtrar** 打开排序、日期、播放量、时长，以及页面中每种格式的按钮（JPG、PNG、WebP、SVG、MP4…），可选一种或多种。隐藏的内容只在 *Todo* 中出现。
-- **原始文件**：如果页面显示的是缩小版，例如 `photo?format=webp&w=400`，Copal 会请求原图（`photo`）；原图无响应时，下载页面上的版本。缩略图会标明真实格式。
 - **排序**（*Orden*）：播放量、点赞、评论、分享、收藏、高于作者平常水平、最新、最早或最大。**Fecha** 可限定时间段。只有页面提供了数据的排序才可选。启用排序后，文件按名次编号。
-- **链接列表**（*Pegar enlaces*，链条图标）：可粘贴任意数量、任意网站的链接。最多八个视频同时以所选画质下载，其余排队。重复的链接只算一次，失败的会留在输入框中以便重试。在 Instagram 上，照片和私密账号需要已登录的会话。
-- **图片、GIF 和直链视频** 保存到 `下载/Copal/<网站>/`。一次下载多个文件时会合并为一个 ZIP。图片取 `srcset` 中最大的候选。GIF 包括 X 用作 GIF 的 mp4 文件。
-- **按作者分文件夹**（默认开启）：来自个人主页或频道的内容保存到各自的子文件夹，例如 `下载/Copal/instagram.com/ana/`。包含多位作者的 ZIP 内，每位作者各有一个文件夹。可在 *Ajustes → Carpetas* 中关闭。
-- **屏蔽 18+ 网站**（默认关闭）：在 *Ajustes → Contenido* 中开启后，Copal 在成人页面上不显示也不下载任何内容。判断依据是网址以及这些页面为家长过滤器提供的标签。
-- **提前下载当前视频**（默认开启；Chrome 应用商店版默认关闭）：面板打开时，引擎会用少量连接提前下载正在观看的视频，不影响页面播放。点击 **Descargar** 时只需等待剩余部分。打开其他视频、下载其他内容或关闭面板时会丢弃；无人请求时最多下载 400 MB。即使最后不保存，也会消耗流量；可在 *Ajustes → Velocidad* 中关闭。
-- **视频**：任何网站的视频（不限社交网络）都交给自带的引擎（yt-dlp + ffmpeg），由浏览器自动启动和关闭。支持直链文件、HLS 和 DASH 流、嵌入的外站播放器，以及 YouTube、Instagram、TikTok、X、Facebook、Vimeo、Twitch、Reddit、Pinterest、Threads、Dailymotion 和 yt-dlp 支持的其他网站。每个视频最多分 16 段并行下载，多个视频同时下载时（最多八个）会分摊这些连接，最后合并。引擎会提前读取打开的视频和您勾选的视频，因此点击 **Descargar** 后立即开始。**Instagram** 无需登录即可达到 1080p；引擎无法读取的内容则使用浏览器中已登录的会话。
-- **画质**（Calidad）：默认 1080p，下载比 4K 快得多；也可选择最高画质，或限制为 4K 至 360p，并会记住选择。如果网站提供 AV1，限定画质时会使用它：分辨率相同，体积只有一半或更小。*Máxima* 优先使用 H.264，旧设备也能播放。
-- **仅音频**（Solo audio）：打开的视频有声音时，第二个按钮只保存音频，原样复制（通常为 M4A）；网站将音视频分开提供时，不会下载画面。在画质菜单中选择 *Solo audio*，可对多个视频或粘贴的链接执行同样操作。
 - **选择**：点选缩略图上的圆圈，按 **Descargar (N)**（下载）；缩略图上的 **↓** 只下载这一项。**Elegir**（选择）可一键勾选已打开的、全部、仅视频、仅图片或全不选。按住 **Shift** 点击另一个圆圈，可对中间的全部项目执行同样操作。
 - **已选内容**：**Ver elegidos** 只显示已勾选的项目，方便去掉不要的；**Quitar todos** 清空；**Guardar en** 存入现有或新建的文件夹，以后按主题下载。已下载或已保存的项目会显示小图标，下次访问时仍然保留。
 - **在页面中定位**：点击缩略图，页面会滚动到该文件并高亮，即使网站已将其卸载。箭头按钮可返回顶部。
 - **刷新**：切换标签页、URL 变化以及鼠标回到面板时，面板会自动重新读取。**↻**可强制刷新。
 - **快捷键**：`Alt+Shift+A`（可在 `chrome://extensions/shortcuts` 修改）。
 
-### 工作原理
+**下载**
+- **原始文件**：如果页面显示的是缩小版，例如 `photo?format=webp&w=400`，Copal 会请求原图（`photo`）；原图无响应时，下载页面上的版本。缩略图会标明真实格式。
+- **图片、GIF 和直链视频** 保存到 `下载/Copal/<网站>/`。一次下载多个文件时会合并为一个 ZIP。图片取 `srcset` 中最大的候选。GIF 包括 X 用作 GIF 的 mp4 文件。
+- **链接列表**（*Pegar enlaces*，链条图标）：可粘贴任意数量、任意网站的链接。最多八个视频同时以所选画质下载，其余排队。重复的链接只算一次，失败的会留在输入框中以便重试。在 Instagram 上，照片和私密账号需要已登录的会话。
+- **视频**：任何网站的视频（不限社交网络）都交给自带的引擎（yt-dlp + ffmpeg），由浏览器自动启动和关闭。支持直链文件、HLS 和 DASH 流、嵌入的外站播放器，以及 YouTube、Instagram、TikTok、X、Facebook、Vimeo、Twitch、Reddit、Pinterest、Threads、Dailymotion 和 yt-dlp 支持的其他网站。每个视频最多分 16 段并行下载，多个视频同时下载时（最多八个）会分摊这些连接，最后合并。引擎会提前读取打开的视频和您勾选的视频，因此点击 **Descargar** 后立即开始。**Instagram** 无需登录即可达到 1080p；引擎无法读取的内容则使用浏览器中已登录的会话。
+- **画质**（Calidad）：默认 1080p，下载比 4K 快得多；也可选择最高画质，或限制为 4K 至 360p，并会记住选择。如果网站提供 AV1，限定画质时会使用它：分辨率相同，体积只有一半或更小。*Máxima* 优先使用 H.264，旧设备也能播放。
+- **仅音频**（Solo audio）：打开的视频有声音时，第二个按钮只保存音频，原样复制（通常为 M4A）；网站将音视频分开提供时，不会下载画面。在画质菜单中选择 *Solo audio*，可对多个视频或粘贴的链接执行同样操作。
+- **提前下载当前视频**（默认开启；Chrome 应用商店版默认关闭）：面板打开时，引擎会用少量连接提前下载正在观看的视频，不影响页面播放。点击 **Descargar** 时只需等待剩余部分。打开其他视频、下载其他内容或关闭面板时会丢弃；无人请求时最多下载 400 MB。即使最后不保存，也会消耗流量；可在 *Ajustes → Velocidad* 中关闭。
 
-- **读取**：每次读取时，`panel.js` 会把 `medios.js` 和 `recolector.js` 注入当前标签页。收集器会收集 `<img>`（含 `srcset` 和 `<picture>`）、`<video>` 及其封面、嵌入播放器、CSS 背景、指向媒体文件的链接以及 `og:image`/`og:video` 标签。小于 64 px 的图标和头像以及重复的 URL 会被丢弃。
-- **已打开的内容**：遮住屏幕中心的可见对话框（Instagram 预览、灯箱），否则取位于中心、含有媒体的区块。其中只有落在其边框内的内容才算可见，因此轮播中的其他照片不会计入。Cookie 提示不算已打开。
-- **默认顺序**：先已打开，再可见，然后是离中心更近、尺寸更大的。每个页面最多 5,000 项。
-- **数据**：`cosecha.js` 从每张卡片的文字中读取。在 Instagram、Threads、TikTok、X、Facebook 和 Pinterest 上，`interceptor.js` 还会复制网站自己已请求到的响应，自身不发出任何请求。数据只留在标签页中，关闭后即清除。
-- **文件名**：取自 URL，去掉特殊字符和控制字符。只保留媒体扩展名（`jpg`、`png`、`gif`、`webp`、`avif`、`bmp`、`mp4`、`webm`、`mov`、`m4v`、`ogv`）；其他扩展名（如 `.exe`）会被替换为其类型对应的扩展名。
-- **流媒体**：`background.js` 在内存中记录每个标签页请求的 HLS/DASH 列表；当 yt-dlp 不认识该网站时，引擎会下载这些列表。引擎通过 Native Messaging 通信：不开放任何端口，只有本扩展能使用它。
-- **安全**：收集器会丢弃指向内网的 URL（`localhost`、`127.*`、`10.*`、`192.168.*`、`172.16-31.*`、`169.254.*` 以及不含点的主机名），除非它与页面是同一主机；过大的 URL（超过 8,192 个字符，`data:` 图片为 2 MB）也会被丢弃。网页无法让 Copal 去请求你的路由器或云元数据服务。只接受 `http`、`https` 和 `data:image` 的 URL。
-- **权限**：
-  - `sidePanel`：侧边栏。
-  - `scripting`：把收集器注入当前标签页。
-  - `downloads`：把文件保存到 `下载/Copal/`。
-  - `nativeMessaging`：与你电脑上的引擎通信。
-  - `webRequest`：查看页面请求了哪些视频列表。只观察，不修改也不拦截。
-  - `storage`：在内存中保存这些列表，直到页面变化或浏览器关闭。
-  - `<all_urls>`（站点访问）：标签页变化时无需你点击即可重新读取当前标签页，因此需要它。代价是：安装期间 Copal 可以读取你访问的任何页面；它只列出媒体和视频流，除了你自己电脑上的引擎，以及在下载 Instagram 视频时把其编号发给 Instagram 本身之外，不会向任何地方发送任何内容。面板打开时，引擎会提前读取当前视频的页面，因此在你点击之前就会访问该网站；按下按钮之前不会保存任何内容。
-  - 不请求 `tabs` 权限。
+**整个页面和网站**
+- **截图**（*Capturar*）：把打开的页面从头到尾保存为 PNG、JPG 或 PDF，页面在内部容器中滚动时也可以。
+- **整个网站**（*Sitio entero, con sus archivos*）：给出一个网址，Copal 会在一个窗口中打开最多 50 个页面，逐页滚动到底，并为每页保存一个 ZIP：完整截图、按版块整理的原始图片和视频、字体、代码，以及记录每个文件来源的索引。滚动驱动的场景单独存放：十二个停靠点、每处的变化、完整的图像序列，以及可播放它们的页面。
 
-### 限制
+**文件夹与文件名**
+- **按作者分文件夹**（默认开启）：来自个人主页或频道的内容保存到各自的子文件夹，例如 `下载/Copal/instagram.com/ana/`。包含多位作者的 ZIP 内，每位作者各有一个文件夹。可在 *Ajustes → Carpetas* 中关闭。
+- **文件名**：ZIP 和截图以页面网址命名，也可改用窗口标题（*Ajustes*）。
+- **屏蔽 18+ 网站**（默认关闭）：在 *Ajustes → Contenido* 中开启后，Copal 在成人页面上不显示也不下载任何内容。判断依据是网址以及这些页面为家长过滤器提供的标签。
 
-- 视频引擎只需安装一次，装在你的用户文件夹中，支持 Linux、macOS 和 Windows。Chrome 不允许扩展运行程序，所以这一步由你完成：扩展会下载安装程序并打开说明页面。安装之前，图片和 GIF 照常下载，你请求的视频会等待引擎就绪。已在 Linux 上测试；macOS 和 Windows 尚未测试。
-- 无法下载受 DRM 保护的视频（Netflix、Disney+ 等）、直播，以及需要登录网站才能观看的视频（Instagram 除外）。Vimeo 的许多视频现在也要求登录。
-- Chrome 不允许读取某些页面：设置页、应用商店、PDF 和新标签页。面板会给出提示。
-- Copal 无法列出页面从未加载的内容：如果信息流中断并要求登录，就到此为止。隐藏的点赞数无法得知，排在最后。
-- Instagram、TikTok、X、Facebook 和 Pinterest 的数据用模拟页面测试，未使用已登录的账号。YouTube、Cosmos、Dribbble、Pinterest 图片和 Wikimedia Commons 于 2026 年 12 月在真实网站上验证。
-- Instagram 不会在主页的 reels 标签页中提供时长：请先加载帖子标签页，或在那里按播放量排序。无限滚动的页面最多截取 200,000 像素，过高的页面会分成多张图片。如果 Chrome 无法读取某一部分（较重的视频或 3D），截图会继续，并在该处标注 *Aquí va el scrollytelling*。
-- “整个网站”是任何访客都能看到的内容：不含服务器代码、需要登录的页面和 DRM 视频。工作时窗口须保持可见，因为 Chrome 每秒只允许两次截图。下载的内容仍归其所有者所有。
-- 一个 ZIP 最多 4 GB，更大的批次请少选一些文件。
-- 在 Instagram 上，公开视频无需登录即可下载。照片和私密账号需要已登录的会话，否则返回 401。自动测试使用模拟页面；真实网站已用五个公开短视频以 1080p 验证，可能随时变动。
-- 侧边栏：端到端测试和截图是在 Chromium 中加载扩展完成的。
+## 截图
 
-### 文件
+<p align="center">
+  <img src="docs/imagenes/portada-zh.png" alt="Copal：留住原件。面板中按播放量排序的频道视频，以及在 YouTube 打开的视频" width="100%">
+</p>
 
-| 文件 | 作用 |
-| --- | --- |
-| `manifest.json` | Manifest V3：侧边栏、`Alt+Shift+A` 快捷键和权限 |
-| `background.js` | 让图标打开侧边栏，并记录每个标签页的视频列表 |
-| `motor/` | 视频引擎（`motor.py`）、安装程序和测试 |
-| `instalar.html/css/js`、`instalador.js`、`motor-listo.js` | 启用视频的页面、它生成的安装程序，以及检查引擎是否响应 |
-| `tokens.css` | 所有页面的颜色、字体和阴影 |
-| `panel.html/css/js` | 面板：筛选、缩略图、选择、下载以及对引擎的调用 |
-| `medios.js` | 纯函数：平台、最佳 `srcset`、类型、流媒体、内网、排序和文件名 |
-| `cosecha.js` | 常驻每个页面：记住滚动时加载的内容，并读取每张卡片的数据 |
-| `interceptor.js`、`cifras.js` | 在六个社交网络上，从网站已收到的响应中读取播放量、点赞、日期和原始文件 |
-| `zip.js` | 将多个下载合并为一个 ZIP，不依赖任何库 |
-| `recolector.js` | 注入页面：定位已打开的媒体并收集所有项目 |
-| `fonts/` | Instrument Sans 及其许可 |
-| `iconos/` | `copal.svg` 和 PNG 图标 |
-| `marca/` | 标志、设计变量、品牌指南和视频 |
-| `test/` | 单元测试、端到端测试、真实网站测试和截图脚本 |
-| `docs/` | [网站](https://eyvercc.github.io/p/copal/)、README 图片（`docs/imagenes/`）及其生成源（`docs/fuente/`） |
+<p align="center">
+  <img src="docs/imagenes/demo.gif" alt="Copal 面板在 Wikimedia Commons 图库中：筛选 JPG、选中十张并存成 ZIP" width="400">
+  <br><sub>真实录制：来自 Wikimedia Commons 的十个原始文件，122 MB，存成一个 ZIP。</sub>
+</p>
+
+<p align="center">
+  <img src="docs/imagenes/pantallas-zh.png" alt="三个真实场景：Wikimedia Commons 的整个页面、按播放量排序的 YouTube 频道、Wikipedia 上打开的照片" width="100%">
+</p>
+
+<p align="center">
+  <a href="marca/video/copal-zh.mp4"><img src="marca/video/copal-zh.webp" alt="观看视频" width="100%"></a>
+  <br><a href="marca/video/copal-zh.mp4">▶ 观看视频</a>
+</p>
 
 ## 已保存
 
@@ -135,25 +135,60 @@ Copal 是一个带 **侧边栏** 的 Chrome 扩展。点击图标或按 `Alt+Shi
 
 在 YouTube 上，语音按钮提供创作者字幕、自动字幕和可用的翻译字幕。无需下载视频即可导出 TXT 或 SRT。本地转写提供快速模式（Whisper Tiny）和高精度模式（Whisper Base）。
 
-## 品牌
+## 安装
 
-<p align="center">
-  <a href="./marca/video/copal-zh.mp4"><img src="./marca/video/copal-zh.webp" alt="观看视频" width="900"></a>
-  <br><a href="./marca/video/copal-zh.mp4">▶ 观看视频</a>
-</p>
+<details open>
+<summary><b>Chrome、Edge、Brave 和 Chromium</b></summary>
 
-标志是一个开口的 **C**，里面保存着东西。Copal（柯巴脂）是一种树脂，能完整保存被它包裹的一切；扩展对原始文件做同样的事。圆点就是面板在每个选中文件上的标记。
+1. 从[最新版本](https://github.com/eyvercc/copal/releases/latest)下载 `copal.zip` 并解压到一个会长期保留的文件夹（或克隆本仓库）。
+2. 打开 `chrome://extensions` 并开启 **开发者模式**。
+3. **加载已解压的扩展程序** → 选择解压后的文件夹。
+4. 会自动打开一个标签页，引擎安装程序已下载好。运行一次即可：在 Linux 和 macOS 上粘贴页面显示的命令，在 Windows 上双击。大约需要一分钟，完成后扩展会自动继续。
+5. 点击 Copal 图标或按 `Alt+Shift+A` 打开面板。
 
-<p align="center">
-  <img src="./docs/imagenes/paleta-zh.png" alt="Copal 调色板：树脂、墨、深琥珀、灰、线、雾和白" width="760">
-</p>
+</details>
 
-- **文件**：[标志与图形](./marca/logo)（SVG 和 PNG，浅色、深色与单色）、[设计变量](./marca/tokens)（CSS 和 DTCG）、[品牌指南（PDF，西班牙文）](./marca/manual/copal-guia.pdf)和三种尺寸的[广告图](./docs/imagenes/anuncios)。
-- **颜色**：**树脂** `#F5B21A` 用于主按钮和选中内容，上面始终配墨色文字。作为文字时加深为 `#855400`。墨 `#0E1110`，灰 `#5B6461`，线 `#E3E7E5`，雾 `#F3F5F4`，以及白色。
-- **深色模式**：面板跟随浏览器：背景 `#0E1110`，表面 `#151918` 和 `#1E2322`，文字 `#F1F4F3`。
-- **字体**：Instrument Sans。标题用 600 字重、字距紧凑；标志文字为小写。随扩展附带，见 [`fonts/`](fonts/)。
+<details>
+<summary><b>从 Keepit 升级</b></summary>
 
-## 技术栈
+从 Keepit（旧名称）升级：加载新文件夹即可。ID 不变，因此 Chrome 会替换旧版本，并保留已保存的内容和设置。新的下载保存到 `下载/Copal/`；`下载/Keepit/` 保留在原处。已打开的标签页需要刷新。
+
+</details>
+
+<details>
+<summary><b>重新安装视频引擎</b></summary>
+
+重新安装引擎：*Ajustes → Motor de vídeo → Instalar o reparar*，或运行 `sh motor/instalar.sh`（Windows 上为 `motor\instalar.bat`）。
+
+</details>
+
+## 使用
+
+| 想要… | 这样做 |
+| --- | --- |
+| **保存当前打开的内容** | 按 `Alt+Shift+A`。打开的照片或视频已默认勾选，点击 **Descargar**。 |
+| **保存整个页面** | **Cargar más → Toda la página**，然后点击 **Descargar**。 |
+| **找出某个主页最热门的短视频** | 打开其 reels 标签页，在 **Cargar más** 中加载最新的 50 至 500 条，再用 **Orden** 按播放量排序。 |
+| **下载一组链接** | 点击链条图标 **Pegar enlaces**，一次全部粘贴。 |
+| **只保存声音** | 下载按钮旁或画质菜单中的 **Solo audio**。 |
+| **从头到尾截取网页** | **Capturar**，保存为 PNG、JPG 或 PDF。 |
+| **复制整个网站** | **Sitio entero, con sus archivos**，然后输入网址。 |
+| **留待以后处理** | 将鼠标悬停在内容上并收藏到文件夹，之后在 **Guardados** 中查看。 |
+| **把语音转成文字** | 视频上的语音按钮，或 Guardados 中的 **Transcribir**。 |
+
+界面为西班牙语，因此上面的名称就是你会看到的名称。
+
+## 从源码构建
+
+Copal 无需构建：克隆仓库，用**加载已解压的扩展程序**选择其文件夹即可。
+
+```sh
+git clone https://github.com/eyvercc/copal.git
+cd copal
+node --test test/
+```
+
+本仓库中没有任何密钥或账号：扩展没有自己的服务器。
 
 | 层 | 选择 |
 | --- | --- |
@@ -163,22 +198,106 @@ Copal 是一个带 **侧边栏** 的 Chrome 扩展。点击图标或按 `Alt+Shi
 | 单元测试 | `node --test test/`，无依赖 |
 | 端到端 | Playwright，在 Chromium 中加载真实扩展 |
 
-## 安装
-
-1. 从[最新版本](https://github.com/eyvercc/copal/releases/latest)下载 `copal.zip` 并解压到一个会长期保留的文件夹（或克隆本仓库）。
-2. 打开 `chrome://extensions` 并开启 **开发者模式**。
-3. **加载已解压的扩展程序** → 选择解压后的文件夹。
-4. 会自动打开一个标签页，引擎安装程序已下载好。运行一次即可：在 Linux 和 macOS 上粘贴页面显示的命令，在 Windows 上双击。大约需要一分钟，完成后扩展会自动继续。
-5. 点击 Copal 图标或按 `Alt+Shift+A` 打开面板。
-
-从 Keepit（旧名称）升级：加载新文件夹即可。ID 不变，因此 Chrome 会替换旧版本，并保留已保存的内容和设置。新的下载保存到 `下载/Copal/`；`下载/Keepit/` 保留在原处。已打开的标签页需要刷新。
-
-重新安装引擎：*Ajustes → Motor de vídeo → Instalar o reparar*，或运行 `sh motor/instalar.sh`（Windows 上为 `motor\instalar.bat`）。
+<details>
+<summary><b>测试</b></summary>
 
 纯函数测试：`node --test test/`。引擎：`python motor/test_motor.py`。端到端（在 Chromium 中加载真实扩展并进行真实下载）：`PLAYWRIGHT_DIR=<含 playwright 的文件夹> node test/e2e.mjs` 和 `node test/e2e-lote.mjs`。在十个真实网站上测试：`PLAYWRIGHT_DIR=<含 playwright 的文件夹> node test/sitios.mjs`。截图：`PLAYWRIGHT_DIR=<含 playwright 的文件夹> node test/capturas.mjs`。README 图片用 `node docs/fuente/generar.mjs` 重新生成。
 
-本仓库中没有任何密钥或账号：扩展没有自己的服务器。
+</details>
 
-## 致谢与许可
+<details>
+<summary><b>工作原理</b></summary>
 
-Copal 采用 [MIT 许可证](LICENSE)。由 **eyvercc**（[@eyvercc](https://github.com/eyvercc)）制作。Instrument Sans 是开源字体（[SIL OFL](fonts/OFL-instrument-sans.txt)）。网站的玻璃导航栏使用 Liquid Glass 的 `svgGlass`（[MIT](docs/licencias/liquid-glass-MIT.txt)）。截图均为公开页面的真实截图：Wikipedia（Wilfredo Rodríguez 拍摄的孔雀照片，CC0）、YouTube 上的 Blender 频道，以及 [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Commons:Featured_pictures/Places/Natural/Iceland) 的冰岛照片，作者：Chmee2 (CC BY 3.0), Ira Goldstein (CC BY-SA 3.0), Jakub Hałun (CC BY 4.0), Martin Falbisoner (CC BY-SA 4.0), Roger McLassus (CC BY-SA 3.0), ThibautRe (CC BY-SA 4.0), Bar Harel (CC BY-SA 4.0), Villy Fink Isaksen (CC BY-SA 4.0)。网站和视频中的其他照片属于公有领域。
+- **读取**：每次读取时，`panel.js` 会把 `medios.js` 和 `recolector.js` 注入当前标签页。收集器会收集 `<img>`（含 `srcset` 和 `<picture>`）、`<video>` 及其封面、嵌入播放器、CSS 背景、指向媒体文件的链接以及 `og:image`/`og:video` 标签。小于 64 px 的图标和头像以及重复的 URL 会被丢弃。
+- **已打开的内容**：遮住屏幕中心的可见对话框（Instagram 预览、灯箱），否则取位于中心、含有媒体的区块。其中只有落在其边框内的内容才算可见，因此轮播中的其他照片不会计入。Cookie 提示不算已打开。
+- **默认顺序**：先已打开，再可见，然后是离中心更近、尺寸更大的。每个页面最多 5,000 项。
+- **数据**：`cosecha.js` 从每张卡片的文字中读取。在 Instagram、Threads、TikTok、X、Facebook 和 Pinterest 上，`interceptor.js` 还会复制网站自己已请求到的响应，自身不发出任何请求。数据只留在标签页中，关闭后即清除。
+- **文件名**：取自 URL，去掉特殊字符和控制字符。只保留媒体扩展名（`jpg`、`png`、`gif`、`webp`、`avif`、`bmp`、`mp4`、`webm`、`mov`、`m4v`、`ogv`）；其他扩展名（如 `.exe`）会被替换为其类型对应的扩展名。
+- **流媒体**：`background.js` 在内存中记录每个标签页请求的 HLS/DASH 列表；当 yt-dlp 不认识该网站时，引擎会下载这些列表。引擎通过 Native Messaging 通信：不开放任何端口，只有本扩展能使用它。
+- **安全**：收集器会丢弃指向内网的 URL（`localhost`、`127.*`、`10.*`、`192.168.*`、`172.16-31.*`、`169.254.*` 以及不含点的主机名），除非它与页面是同一主机；过大的 URL（超过 8,192 个字符，`data:` 图片为 2 MB）也会被丢弃。网页无法让 Copal 去请求你的路由器或云元数据服务。只接受 `http`、`https` 和 `data:image` 的 URL。
+- **权限**：
+  - `sidePanel`：侧边栏。
+  - `scripting`：把收集器注入当前标签页。
+  - `downloads`：把文件保存到 `下载/Copal/`。
+  - `nativeMessaging`：与你电脑上的引擎通信。
+  - `webRequest`：查看页面请求了哪些视频列表。只观察，不修改也不拦截。
+  - `storage`：在内存中保存这些列表，直到页面变化或浏览器关闭。
+  - `<all_urls>`（站点访问）：标签页变化时无需你点击即可重新读取当前标签页，因此需要它。代价是：安装期间 Copal 可以读取你访问的任何页面；它只列出媒体和视频流，除了你自己电脑上的引擎，以及在下载 Instagram 视频时把其编号发给 Instagram 本身之外，不会向任何地方发送任何内容。面板打开时，引擎会提前读取当前视频的页面，因此在你点击之前就会访问该网站；按下按钮之前不会保存任何内容。
+  - 不请求 `tabs` 权限。
+
+</details>
+
+<details>
+<summary><b>文件</b></summary>
+
+| 文件 | 作用 |
+| --- | --- |
+| `manifest.json` | Manifest V3：侧边栏、`Alt+Shift+A` 快捷键和权限 |
+| `background.js` | 让图标打开侧边栏，并记录每个标签页的视频列表 |
+| `motor/` | 视频引擎（`motor.py`）、安装程序和测试 |
+| `instalar.html/css/js`、`instalador.js`、`motor-listo.js` | 启用视频的页面、它生成的安装程序，以及检查引擎是否响应 |
+| `tokens.css` | 所有页面的颜色、字体和阴影 |
+| `panel.html/css/js` | 面板：筛选、缩略图、选择、下载以及对引擎的调用 |
+| `medios.js` | 纯函数：平台、最佳 `srcset`、类型、流媒体、内网、排序和文件名 |
+| `cosecha.js` | 常驻每个页面：记住滚动时加载的内容，并读取每张卡片的数据 |
+| `interceptor.js`、`cifras.js` | 在六个社交网络上，从网站已收到的响应中读取播放量、点赞、日期和原始文件 |
+| `zip.js` | 将多个下载合并为一个 ZIP，不依赖任何库 |
+| `recolector.js` | 注入页面：定位已打开的媒体并收集所有项目 |
+| `fonts/` | Instrument Sans 及其许可 |
+| `iconos/` | `copal.svg` 和 PNG 图标 |
+| `marca/` | 标志、设计变量、品牌指南和视频 |
+| `test/` | 单元测试、端到端测试、真实网站测试和截图脚本 |
+| `docs/` | [网站](https://eyvercc.github.io/p/copal/)、README 图片（`docs/imagenes/`）及其生成源（`docs/fuente/`） |
+
+</details>
+
+## 品牌
+
+标志是一个开口的 **C**，里面保存着东西。Copal（柯巴脂）是一种树脂，能完整保存被它包裹的一切；扩展对原始文件做同样的事。圆点就是面板在每个选中文件上的标记。
+
+<p align="center">
+  <img src="docs/imagenes/paleta-zh.png" alt="Copal 调色板：树脂、墨、深琥珀、灰、线、雾和白" width="760">
+</p>
+
+- **文件**：[标志与图形](./marca/logo)（SVG 和 PNG，浅色、深色与单色）、[设计变量](./marca/tokens)（CSS 和 DTCG）、[品牌指南（PDF，西班牙文）](./marca/manual/copal-guia.pdf)和三种尺寸的[广告图](./docs/imagenes/anuncios)。
+- **颜色**：**树脂** `#F5B21A` 用于主按钮和选中内容，上面始终配墨色文字。作为文字时加深为 `#855400`。墨 `#0E1110`，灰 `#5B6461`，线 `#E3E7E5`，雾 `#F3F5F4`，以及白色。
+- **深色模式**：面板跟随浏览器：背景 `#0E1110`，表面 `#151918` 和 `#1E2322`，文字 `#F1F4F3`。
+- **字体**：Instrument Sans。标题用 600 字重、字距紧凑；标志文字为小写。随扩展附带，见 [`fonts/`](fonts/)。
+
+## 说明
+
+- 视频引擎只需安装一次，装在你的用户文件夹中，支持 Linux、macOS 和 Windows。Chrome 不允许扩展运行程序，所以这一步由你完成：扩展会下载安装程序并打开说明页面。安装之前，图片和 GIF 照常下载，你请求的视频会等待引擎就绪。已在 Linux 上测试；macOS 和 Windows 尚未测试。
+- 无法下载受 DRM 保护的视频（Netflix、Disney+ 等）、直播，以及需要登录网站才能观看的视频（Instagram 除外）。Vimeo 的许多视频现在也要求登录。
+- Chrome 不允许读取某些页面：设置页、应用商店、PDF 和新标签页。面板会给出提示。
+- Copal 无法列出页面从未加载的内容：如果信息流中断并要求登录，就到此为止。隐藏的点赞数无法得知，排在最后。
+- Instagram、TikTok、X、Facebook 和 Pinterest 的数据用模拟页面测试，未使用已登录的账号。YouTube、Cosmos、Dribbble、Pinterest 图片和 Wikimedia Commons 于 2026 年 12 月在真实网站上验证。
+- Instagram 不会在主页的 reels 标签页中提供时长：请先加载帖子标签页，或在那里按播放量排序。无限滚动的页面最多截取 200,000 像素，过高的页面会分成多张图片。如果 Chrome 无法读取某一部分（较重的视频或 3D），截图会继续，并在该处标注 *Aquí va el scrollytelling*。
+- “整个网站”是任何访客都能看到的内容：不含服务器代码、需要登录的页面和 DRM 视频。工作时窗口须保持可见，因为 Chrome 每秒只允许两次截图。下载的内容仍归其所有者所有。
+- 一个 ZIP 最多 4 GB，更大的批次请少选一些文件。
+- 在 Instagram 上，公开视频无需登录即可下载。照片和私密账号需要已登录的会话，否则返回 401。自动测试使用模拟页面；真实网站已用五个公开短视频以 1080p 验证，可能随时变动。
+- 侧边栏：端到端测试和截图是在 Chromium 中加载扩展完成的。
+
+## 参与贡献
+
+发现 Copal 在某个网页上有遗漏？请[提交 issue](https://github.com/eyvercc/copal/issues) 并附上网址。欢迎提交 pull request，提交前请先运行单元测试。
+
+## 许可证
+
+Copal 采用 [MIT](LICENSE) 许可证。
+
+## 致谢
+
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) 和 [ffmpeg](https://ffmpeg.org/) 用于视频，由安装程序下载，不包含在本仓库中。
+- Instrument Sans 是开源字体（[SIL OFL](fonts/OFL-instrument-sans.txt)）。
+- 网站的玻璃导航栏使用 Liquid Glass 的 `svgGlass`（[MIT](docs/licencias/liquid-glass-MIT.txt)）。
+- 截图均为公开页面的真实截图：Wikipedia（Wilfredo Rodríguez 拍摄的孔雀照片，CC0）、YouTube 上的 Blender 频道，以及 [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Commons:Featured_pictures/Places/Natural/Iceland) 的冰岛照片，作者：Chmee2 (CC BY 3.0), Ira Goldstein (CC BY-SA 3.0), Jakub Hałun (CC BY 4.0), Martin Falbisoner (CC BY-SA 4.0), Roger McLassus (CC BY-SA 3.0), ThibautRe (CC BY-SA 4.0), Bar Harel (CC BY-SA 4.0), Villy Fink Isaksen (CC BY-SA 4.0)。网站和视频中的其他照片属于公有领域。
+
+## Star 历史
+
+<a href="https://www.star-history.com/?repos=eyvercc%2Fcopal&type=date&legend=bottom-right">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=eyvercc/copal&type=date&theme=dark&legend=bottom-right" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=eyvercc/copal&type=date&legend=bottom-right" />
+   <img alt="Star 历史" src="https://api.star-history.com/chart?repos=eyvercc/copal&type=date&legend=bottom-right" />
+ </picture>
+</a>
