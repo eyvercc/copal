@@ -1,0 +1,13 @@
+{
+  "color": {
+    "$type": "color",
+    "resina": { "$value": "#F5B21A", "$description": "Botón principal y lo elegido, con tinta encima. Nunca como texto." },
+    "tinta": { "$value": "#0E1110" },
+    "ambar-hondo": { "$value": "#855400", "$description": "La resina cuando es texto sobre claro." },
+    "gris": { "$value": "#5B6461" },
+    "linea": { "$value": "#E3E7E5" },
+    "bruma": { "$value": "#F3F5F4" },
+    "blanco": { "$value": "#FFFFFF" }
+  },
+  "font": { "texto": { "$type": "fontFamily", "$value": ["Instrument Sans", "system-ui", "sans-serif"] } }
+}

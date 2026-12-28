@@ -1,0 +1,17 @@
+/* Copal: blanco, tinta y una sola gota de resina. Lo usan todas las páginas de la extensión. */
+@font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --tinta: #0e1110; --gris: #5b6461; --papel: #ffffff; --bloque: #f3f5f4; --alto: #ffffff; --linea: #e3e7e5;
+  --punto: #f5b21a;        /* la resina: fondos y marcas, con tinta encima; nunca texto */
+  --punto-vivo: #ffc23d; --sobre-punto: #0e1110;
+  --enlace: #855400;       /* la resina cuando es texto */
+  --mal: #b3261e;
+  --activo: #0e1110; --sobre-activo: #ffffff;
+  --sombra: 0 0 0 1px rgb(14 17 16 / .07), 0 16px 48px -8px rgb(14 17 16 / .22);
+  --texto: "Instrument Sans", system-ui, sans-serif;
+  --sale: cubic-bezier(.23, 1, .32, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --tinta: #f1f4f3; --gris: #98a19e; --papel: #0e1110; --bloque: #1e2322; --alto: #151918; --linea: #2a302e; --enlace: #f5b21a; --mal: #ff8a80; --activo: #f1f4f3; --sobre-activo: #0e1110; --sombra: 0 0 0 1px rgb(255 255 255 / .09), 0 16px 48px -8px rgb(0 0 0 / .7); }
+}

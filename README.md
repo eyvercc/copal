@@ -1,0 +1,184 @@
+<p align="center">
+  <img src="./.github/banner-en.png" alt="Copal" width="100%">
+</p>
+
+<p align="center">
+  <b>Keep the original.</b><br>
+  <i>The photos, GIFs and videos on any page, in their best quality.</i><br>
+  <sub>Version 5.0.1 · <a href="https://github.com/eyvercc/copal/releases/latest">Download</a> · <a href="https://eyvercc.github.io/p/copal/">Website</a> · <a href="https://github.com/eyvercc/copal/issues">Report a problem</a></sub>
+</p>
+
+<p align="center">
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#brand">Brand</a> ·
+  <a href="#tech-stack">Tech stack</a> ·
+  <a href="#install">Install</a>
+</p>
+
+<p align="center"><sub>English · <a href="README-ES.md">Español</a> · <a href="README-ZH.md">中文</a></sub></p>
+
+<p align="center">
+  <img src="./docs/imagenes/portada-en.png" alt="Copal: keep the original. The panel with a channel’s videos by views and a video open on YouTube" width="900">
+</p>
+
+<p align="center">
+  <img src="./docs/imagenes/demo.gif" alt="The Copal panel on a Wikimedia Commons gallery: filters by JPG, picks ten and saves them in a ZIP" width="400">
+  <br><sub>Real recording: ten originals from Wikimedia Commons, 122 MB, in one ZIP.</sub>
+</p>
+
+## What it does
+
+Copal is a Chrome extension with a **side panel**. Open it with the icon or `Alt+Shift+A` and it lists the images, GIFs and videos of the tab you are on, **starting with what is open and visible right now**. It downloads them with one click. It runs in your browser, with no server of its own, no account and no analytics. The interface is in Spanish.
+
+<p align="center">
+  <img src="./docs/imagenes/pantallas-en.png" alt="Three real cases: a whole Wikimedia Commons page, a YouTube channel sorted by views and the open photo on Wikipedia" width="900">
+</p>
+
+### Use
+
+- **On screen (default)**: **Lo que estás viendo** («what you are viewing») shows what covers the centre of the page: an Instagram reel or carousel preview, Wikipedia's photo viewer, the YouTube player. It arrives already ticked. **También en pantalla** («also on screen») lists the rest of what is visible.
+- **The whole page** (*Cargar más → Toda la página*): Copal scrolls to the end for you, or remembers what goes by while you scroll, even when the site removes it from the page. **Descargar** then saves the lot.
+- **Reels, Shorts and videos** (*Cargar más*): on a profile, on its reels tab or on the site's own reels feed, load the latest 50, 100, 200 or 500, or the whole page. Then sort by views, likes, date or length, and keep only a range with *Duración*. On Instagram, TikTok, YouTube, X, Facebook, Threads and Pinterest.
+- **Capture** (*Capturar*): the open page from top to bottom as PNG, JPG or PDF, also when it scrolls inside a box.
+- **A whole site** (*Sitio entero, con sus archivos*): give it an address and Copal opens up to 50 of its pages in a window, scrolls each one and saves one ZIP per page: full capture, original images and videos sorted by section, fonts, code and an index with where each file came from. Scroll-driven scenes come apart: twelve stops, what moves at each one, complete image sequences and a page that plays them.
+- **File names**: ZIPs and captures are named after the page address, or after the window title (*Ajustes*).
+- **Filters**: En pantalla · Todo (all) · Imágenes · GIF · Vídeo. **Filtrar** opens the order, date, views, length and one button per format found on the page (JPG, PNG, WebP, SVG, MP4…). Pick one or several. Hidden media only shows up under *Todo*.
+- **Originals**: if the page shows a reduced copy, such as `photo?format=webp&w=400`, Copal asks for the original (`photo`). If the original does not answer, it downloads the copy on the page. The tile shows the real format.
+- **Order** (*Orden*): most views, likes, comments, shares or saves, above the author's usual figures, newest, oldest or largest. **Fecha** keeps a period. Only the orders the page has data for can be picked. With an order on, files are numbered by position.
+- **A list of links** (*Pegar enlaces*, the chain icon): paste as many as you want, from any site. Up to eight videos download at once at the chosen quality and the rest wait their turn. Repeated links count once, and the ones that fail stay in the box so you can retry. On Instagram, photos and private posts need your session open.
+- **Images, GIFs and direct videos** download to `Downloads/Copal/<site>/`. Several files at once arrive in a single ZIP. Images use the largest candidate of the `srcset`. GIFs include the mp4 files X uses for its GIFs.
+- **One folder per author** (on by default): what comes from a profile or a channel goes to its own subfolder, such as `Downloads/Copal/instagram.com/ana/`. A ZIP with several authors has one folder for each inside. Turn it off in *Ajustes → Carpetas*.
+- **Block 18+ sites** (off by default): with *Ajustes → Contenido*, Copal shows and downloads nothing on adult pages. It goes by the address and by the label those pages carry for parental filters.
+- **Early download** (on by default; off in the Chrome Web Store edition): with the panel open, the engine already downloads the open video, over few connections so the page keeps playing. Pressing **Descargar** only waits for what is left. It is dropped if you open another video, download something else or close the panel, and it stops at 400 MB if nobody asks for it. It uses data even if you end up not saving the video; turn it off in *Ajustes → Velocidad*.
+- **Videos** from any site, social or not, go to the bundled engine (yt-dlp + ffmpeg), which the browser starts and stops by itself: direct files, HLS and DASH streams, players embedded from another site and pages of YouTube, Instagram, TikTok, X, Facebook, Vimeo, Twitch, Reddit, Pinterest, Threads, Dailymotion and the rest yt-dlp knows. Each video downloads in up to 16 parallel parts, shared out when several videos download at once (eight at most), and is joined at the end. The engine reads the open video and the ones you tick beforehand, so **Descargar** starts right away. **Instagram** goes up to 1080p without signing in; what the engine cannot read comes from the session open in your browser.
+- **Quality** (*Calidad*): 1080p by default, which is much faster to download than 4K, or the one you pick: the best available, or a limit from 4K to 360p. It is remembered. When the site offers AV1, a limit uses it: same resolution, about half the size or less. *Máxima* prefers H.264, which plays on older devices too.
+- **Audio only** (*Solo audio*): when the open video has sound, a second button saves just the audio, copied as it is (usually M4A) without downloading the picture whenever the site serves them apart. Pick *Solo audio* in the quality menu to do the same with several videos or pasted links.
+- **Selection**: tick the circle on the tiles you want and press **Descargar (N)**; **↓** on a tile downloads only that one. **Elegir** ticks in one click what is open, everything, only videos, only images or nothing. **Shift + click** on another circle does the same to everything in between.
+- **Your selection**: **Ver elegidos** shows only what is ticked so you can remove some, **Quitar todos** clears it and **Guardar en** keeps it in a folder, existing or new, to download later by topic. What you already downloaded or saved carries a small icon, also on later visits.
+- **Find it on the page**: click a tile and the page scrolls to that file and outlines it, even if the site had already unloaded it. The arrow button takes you back to the top.
+- **Refresh**: the panel reads again by itself when you change tab, when the URL changes and when the pointer returns to the panel. **↻** forces it.
+- **Shortcut**: `Alt+Shift+A` (change it in `chrome://extensions/shortcuts`).
+
+### How it works
+
+- **Reading**: on each read, `panel.js` injects `medios.js` and `recolector.js` into the active tab. The collector gathers `<img>` (with `srcset` and `<picture>`), `<video>` and its poster, embedded players, CSS backgrounds, links to media files and `og:image`/`og:video` tags. It drops icons and avatars smaller than 64 px and repeated URLs.
+- **What is open**: a visible dialog that covers the centre of the screen (Instagram preview, lightbox) or, failing that, the block with media at the centre. Inside it, only what is within its frame counts as visible, so the other photos of a carousel stay out. A cookie banner does not count as open.
+- **Default order**: open first, then visible, then closest to the centre and largest. Up to 5,000 items per page.
+- **Figures**: `cosecha.js` reads them from the text of each card. On Instagram, Threads, TikTok, X, Facebook and Pinterest, `interceptor.js` also copies the answers the site already requested, and makes no request of its own. They stay in the tab and are erased when you close it.
+- **File names**: taken from the URL, cleaned of special and control characters. Only a media extension is kept (`jpg`, `png`, `gif`, `webp`, `avif`, `bmp`, `mp4`, `webm`, `mov`, `m4v`, `ogv`); anything else, such as `.exe`, gets the extension of its type.
+- **Streaming**: `background.js` notes in memory the HLS/DASH lists each tab requests, and the engine downloads them when yt-dlp does not know the site. The engine talks over Native Messaging: no open port, and only this extension can use it.
+- **Security**: the collector discards URLs that point to the internal network (`localhost`, `127.*`, `10.*`, `192.168.*`, `172.16-31.*`, `169.254.*` and hosts without a dot) unless they are the same host as the page, and URLs that are too large (over 8,192 characters, 2 MB for `data:` images). A web page cannot make Copal request your router or a cloud metadata service. Only `http`, `https` and `data:image` URLs are accepted.
+- **Permissions**:
+  - `sidePanel`: the panel.
+  - `scripting`: inject the collector into the active tab.
+  - `downloads`: save files to `Downloads/Copal/`.
+  - `nativeMessaging`: talk to the engine on your machine.
+  - `webRequest`: see which video lists the page requests. It observes only; it changes and blocks nothing.
+  - `storage`: keep those lists in memory until the page changes or the browser closes.
+  - `<all_urls>` (host access): needed to read the active tab again when it changes, without you clicking anything. The trade-off is that Copal can read any page you visit while it is installed; it only lists media and video streams, and sends nothing anywhere except the engine on your own machine and, for an Instagram video, its number to Instagram itself. With the panel open, the engine reads the page of the open video ahead of time, so it contacts that site before you click; nothing is saved until you press the button.
+  - The `tabs` permission is not requested.
+
+### Limits
+
+- The video engine is installed once, in your user folder, on Linux, macOS or Windows. Chrome does not let an extension run programs, so that step is yours: the extension downloads the installer and opens the page that explains it. Until then, images and GIFs download as usual and the videos you ask for wait. Tested on Linux; not yet on macOS or Windows.
+- DRM-protected videos (Netflix, Disney+…), live broadcasts and videos that require signing in to the site (other than Instagram) cannot be downloaded. Vimeo now asks for an account on many videos.
+- Chrome does not allow reading some pages: settings, the Web Store, PDFs and the new tab page. The panel says so.
+- Copal cannot list what the page never loads: a feed that stops asking for a sign-in ends there. Hidden like counts stay unknown and go last.
+- Figures on Instagram, TikTok, X, Facebook and Pinterest were tested with simulated pages, not with a signed-in account. YouTube, Cosmos, Dribbble, Pinterest images and Wikimedia Commons were checked live in December 2026.
+- Instagram does not say how long a reel is on a profile's reels tab: load the posts tab first, or sort by views there. Infinite pages are captured up to 200,000 px, and very tall ones come out in several images. When Chrome cannot read part of a page (heavy video or 3D), the capture goes on and that part is labelled *Aquí va el scrollytelling*.
+- A whole site is what any visitor sees: no server code, no pages behind a sign-in form, and no DRM video. The window must stay in view while it works, because Chrome allows two captures per second. What you download still belongs to its owner.
+- A ZIP holds up to 4 GB. Pick fewer files for larger batches.
+- On Instagram, public videos download without signing in. Photos and private accounts need your open session: without it the site answers 401. The automated test uses a simulated page; the real site was checked with five public reels at 1080p and may change without notice.
+- Side panel: the end-to-end tests and screenshots ran with the extension loaded in Chromium.
+
+### Files
+
+| File | What it does |
+| --- | --- |
+| `manifest.json` | Manifest V3: side panel, `Alt+Shift+A` shortcut and permissions |
+| `background.js` | makes the icon open the side panel and notes the video lists of each tab |
+| `motor/` | the video engine (`motor.py`), its installer and its test |
+| `instalar.html/css/js`, `instalador.js`, `motor-listo.js` | the page that enables videos, the installer it builds and the check that the engine answers |
+| `tokens.css` | colours, type and shadows for every page |
+| `panel.html/css/js` | the panel: filters, tiles, selection, downloads and calls to the engine |
+| `medios.js` | pure functions: platforms, best `srcset`, type, streaming, internal network, order and file names |
+| `cosecha.js` | lives in each page: remembers what loads on scroll and reads the figures of each card |
+| `interceptor.js`, `cifras.js` | on six social networks, read views, likes, dates and original files from the answers the site already got |
+| `zip.js` | joins several downloads into one ZIP, with no libraries |
+| `recolector.js` | injected into the page: finds the open media and collects every item |
+| `fonts/` | Instrument Sans, with its licence |
+| `iconos/` | `copal.svg` and the PNG icons |
+| `marca/` | logo, tokens, brand guidelines and video |
+| `test/` | unit, end-to-end, real-site and screenshot scripts |
+| `docs/` | the [website](https://eyvercc.github.io/p/copal/), the README images (`docs/imagenes/`) and what generates them (`docs/fuente/`) |
+
+## Saved items
+
+Hover over an image, GIF, video or audio to bookmark it in a named folder, transcribe its audio to a TXT named after the media, or download it. Video downloads offer the original or MP3 audio. In the side panel, open **Guardados** (saved) to create folders, search saved items and reveal their files. Right-click selected text and choose **Guardar selección en Copal** to save it in the active folder.
+
+The settings button in the panel controls the icons over the page: **on every page**, **only on profiles**, the default (the account and its reels, videos or photos tabs on Instagram, TikTok, YouTube, X, Facebook, Threads and Pinterest) or **nowhere**. You can also turn save, transcribe and download off one by one. Open tabs pick up the change without reloading.
+
+Guardados keeps bookmarks and selected text. Transcripts and downloads from it are stored under `Downloads/Copal/Biblioteca`. The file manager opens when downloads finish. The engine converts to MP3 and transcribes locally. Each model downloads on first use. Processing runs on your computer.
+
+In **Guardados**, select an entire folder, download it, move or remove several items, or delete a folder and move its contents elsewhere. Removing entries keeps downloaded files on disk.
+
+Each saved file keeps its author, views, likes, comments and publication date when the page gives them, and the page can be ordered by any of them. Add tags and a note from **Acciones**, or tags to a whole selection, and filter by tag.
+
+**Exportar a CSV** writes what is on screen, or the selection, to a table for Excel or Google Sheets. **Hacer copia** writes everything saved, with its previews, to a ZIP in `Downloads/Copal`; **Restaurar copia** brings it back and leaves alone what you already have. Removing the extension deletes what is saved, so make a copy first.
+
+### Researching a profile
+
+- **Vistas** keeps only what passes a number of views, one from the list or your own, or what does 2, 3 or 10 times better than normal on that account.
+- **Seguir** remembers a profile. When you come back, **Solo nuevas** shows only what was published since your last visit. The profiles you follow are listed in Guardados.
+- **Transcribir**, in Guardados, goes through the selected videos one by one and keeps the text with each of them, so the search finds what is said.
+- **Comparar ganchos** lists what those videos say in their first three seconds, ordered by views.
+
+On YouTube, the voice button offers creator captions, automatic captions and available translations. Export TXT or SRT without downloading the video. Local transcription offers a fast mode (Whisper Tiny) and a more accurate mode (Whisper Base).
+
+## Brand
+
+<p align="center">
+  <a href="./marca/video/copal-en.mp4"><img src="./marca/video/copal-en.webp" alt="Watch the video" width="900"></a>
+  <br><a href="./marca/video/copal-en.mp4">▶ Watch the video</a>
+</p>
+
+The symbol is an open **C** that keeps something inside. Copal is a resin that preserves whatever it traps; the extension does the same with the original file. The dot is the same mark the panel puts on each selected file.
+
+<p align="center">
+  <img src="./docs/imagenes/paleta-en.png" alt="Copal palette: Resin, Ink, Deep amber, Grey, Line, Mist and White" width="760">
+</p>
+
+- **Files**: [logo and symbol](./marca/logo) (SVG and PNG, light, dark and one ink), [tokens](./marca/tokens) (CSS and DTCG), [brand guidelines, PDF in Spanish](./marca/manual/copal-guia.pdf) and [ads](./docs/imagenes/anuncios) in three sizes.
+- **Colour**: **resin** `#F5B21A` for the main button and what is selected, always with ink on top. As text it darkens to `#855400`. Ink `#0E1110`, grey `#5B6461`, line `#E3E7E5`, mist `#F3F5F4` and white.
+- **Dark mode**: the panel follows the browser: background `#0E1110`, surfaces `#151918` and `#1E2322`, text `#F1F4F3`.
+- **Type**: Instrument Sans. Headings in 600, set tight; the logotype is lowercase. Bundled in [`fonts/`](fonts/).
+
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| Extension | Chrome Manifest V3, plain JavaScript, no framework or build |
+| UI | Side panel, plain CSS, light and dark; Instrument Sans |
+| Downloads | `chrome.downloads` and a Python engine (yt-dlp, ffmpeg) over Native Messaging, to `Downloads/Copal/<site>/` |
+| Unit tests | `node --test test/`, no dependencies |
+| End to end | Playwright with the real extension loaded in Chromium |
+
+## Install
+
+1. Download `copal.zip` from the [latest release](https://github.com/eyvercc/copal/releases/latest) and unzip it in a folder you will keep (or clone this repository).
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. **Load unpacked** → pick the unzipped folder.
+4. A tab opens by itself with the engine installer already downloaded. Run it once: on Linux and macOS, paste the command it shows; on Windows, double-click. It takes about a minute and the extension carries on by itself.
+5. Click the Copal icon or press `Alt+Shift+A` to open the panel.
+
+Coming from Keepit (the previous name)? Load the new folder. It keeps the same ID, so Chrome replaces the old one and your saved items and settings stay. New downloads go to `Downloads/Copal/`; `Downloads/Keepit/` stays where it is. Reload the tabs you already had open.
+
+To reinstall the engine: *Ajustes → Motor de vídeo → Instalar o reparar*, or `sh motor/instalar.sh` (on Windows, `motor\instalar.bat`).
+
+Tests for the pure functions: `node --test test/`. Engine: `python motor/test_motor.py`. End to end, with the real extension in Chromium and real downloads: `PLAYWRIGHT_DIR=<folder with playwright> node test/e2e.mjs` and `node test/e2e-lote.mjs`. Against ten real sites: `PLAYWRIGHT_DIR=<folder with playwright> node test/sitios.mjs`. Screenshots: `PLAYWRIGHT_DIR=<folder with playwright> node test/capturas.mjs`. The README images are regenerated with `node docs/fuente/generar.mjs`.
+
+No keys or accounts live in this repository: the extension has no server of its own.
+
+## Credits and license
+
+Copal is under the [MIT license](LICENSE). Made by **eyvercc** ([@eyvercc](https://github.com/eyvercc)). Instrument Sans is an open font ([SIL OFL](fonts/OFL-instrument-sans.txt)). The glass bar on the website uses `svgGlass` from Liquid Glass ([MIT](docs/licencias/liquid-glass-MIT.txt)). Screenshots are real captures of public pages: Wikipedia (photo of a peacock by Wilfredo Rodríguez, CC0), the Blender channel on YouTube and Iceland photos from [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Commons:Featured_pictures/Places/Natural/Iceland) by Chmee2 (CC BY 3.0), Ira Goldstein (CC BY-SA 3.0), Jakub Hałun (CC BY 4.0), Martin Falbisoner (CC BY-SA 4.0), Roger McLassus (CC BY-SA 3.0), ThibautRe (CC BY-SA 4.0), Bar Harel (CC BY-SA 4.0), Villy Fink Isaksen (CC BY-SA 4.0). The other photos on the website and in the video are in the public domain.

@@ -1,0 +1,6 @@
+/* Copal: colores y letra de la marca. La extensión usa los de /tokens.css. */
+:root {
+  --copal-resina: #f5b21a; --copal-tinta: #0e1110; --copal-ambar-hondo: #855400; --copal-gris: #5b6461;
+  --copal-linea: #e3e7e5; --copal-bruma: #f3f5f4; --copal-blanco: #ffffff;
+  --copal-texto: "Instrument Sans", system-ui, sans-serif;
+}

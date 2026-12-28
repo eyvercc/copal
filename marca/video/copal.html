@@ -1,0 +1,87 @@
+<!doctype html><meta charset="utf-8">
+<!-- Vídeo de Copal, 17 s, 1920×1080. Estilo «punto»: la gota de resina es el punto final, el tirador, el fondo y el logo.
+     node ~/.claude/skills/videos/render.mjs marca/video/copal.html marca/video/copal-es.mp4 --lang es --poster marca/video/copal-es.webp --at 16 -->
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@600&display=block");
+@font-face{font-family:"Instrument Sans";src:url(../../fonts/instrument-sans.woff2);font-weight:400 700}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#0e1110}
+body{position:relative;color:#f4f6f5;font:600 150px/1.02 "Instrument Sans","Noto Sans SC",sans-serif;letter-spacing:-.05em}
+.e{position:absolute;inset:0;overflow:hidden}.a{position:absolute}
+.pal{display:inline-block;overflow:hidden;padding:.06em .03em .16em;margin:-.06em -.03em -.16em;vertical-align:top}.pal>span{display:inline-block}
+#mosaico{position:absolute;left:-200px;top:-260px;width:2400px;display:grid;grid-template-columns:repeat(6,1fr);gap:28px}#mosaico img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;display:block}
+#gota{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px;border-radius:50%;background:#f5b21a}
+.p{position:absolute;border-radius:40px;overflow:hidden;box-shadow:0 60px 120px -20px rgb(14 17 16/.45)}.p img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#comp{left:360px;top:300px;width:1200px;height:700px;border-radius:40px;overflow:hidden}#comp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+</style><body>
+<div class="e" id="A"><div id="mosaico"></div><div class="a" id="velo" style="inset:0;background:radial-gradient(circle at 50% 50%,rgb(14 17 16/.93) 25%,rgb(14 17 16/.55))"></div><div class="a" id="a1" style="left:0;right:0;top:455px;text-align:center"></div></div>
+<div class="e" id="B" style="background:#0e1110"><div class="a" id="b1" style="left:0;right:0;top:100px;text-align:center;font-size:104px"></div><div class="a" id="b2" style="left:0;right:0;top:100px;text-align:center;font-size:104px"></div>
+<div class="a" id="comp"><img src="../../docs/fuente/capturas/webb-400.webp"><img id="orig" src="../../docs/fuente/capturas/webb-original.webp"><i class="a" id="raya" style="top:0;bottom:0;width:4px;margin-left:-2px;background:#f5b21a"></i></div></div>
+<div class="e" id="D" style="background:#f5b21a;color:#0e1110"><div class="p" id="d0" style="left:1060px;top:90px;width:700px;height:1333px"><img src="../../docs/fuente/capturas/lote-panel.webp"><img id="dl" src="../../docs/fuente/capturas/lote-listo.webp"></div>
+<div class="a" id="d1" style="left:140px;top:380px"></div><div class="a" id="d2" style="left:140px;top:380px"></div></div>
+<div class="e" id="F" style="background:#f3f5f4;color:#0e1110"><div class="p" id="f0" style="left:160px;top:-330px;width:760px;height:1448px"><img src="../../docs/fuente/capturas/youtube-panel.webp"><img id="fb" src="../../docs/fuente/capturas/youtube-bajando.webp"></div><div class="a" id="f1" style="left:1040px;top:380px"></div></div>
+<div class="e" id="G" style="background:#0e1110"><svg class="a" id="logo" viewBox="0 0 432 118" style="left:528px;top:340px;width:864px;overflow:visible"><g transform="translate(0 9)"><path id="ce" fill="#f4f6f5" d="M34 0H72A24 24 0 0 1 96 24H42A18 18 0 0 0 24 42V58A18 18 0 0 0 42 76H96A24 24 0 0 1 72 100H34A34 34 0 0 1 0 66V34A34 34 0 0 1 34 0Z"/></g><path id="nom" transform="translate(124 90)" fill="#f4f6f5" d="M35.01 1.22Q25.69 1.22 18.54 -2.94Q11.39 -7.09 7.31 -14.41Q3.24 -21.72 3.24 -31.08Q3.24 -40.44 7.31 -47.7Q11.39 -54.95 18.54 -59.08Q25.69 -63.22 34.97 -63.22Q42.71 -63.22 48.89 -60.34Q55.07 -57.46 59.06 -52.34Q63.05 -47.21 64.19 -40.32H49.44Q48.14 -45.3 44.37 -48.1Q40.6 -50.9 35.21 -50.9Q30.31 -50.9 26.7 -48.47Q23.1 -46.03 21.15 -41.58Q19.21 -37.12 19.21 -31.08Q19.21 -25.04 21.15 -20.55Q23.1 -16.05 26.72 -13.58Q30.35 -11.1 35.25 -11.1Q40.56 -11.1 44.37 -13.88Q48.18 -16.65 49.48 -21.64H64.23Q63.05 -14.79 59.02 -9.66Q54.99 -4.54 48.83 -1.66Q42.67 1.22 35.01 1.22ZM101.23 1.22Q91.38 1.22 83.92 -2.92Q76.47 -7.05 72.31 -14.41Q68.16 -21.76 68.16 -31.24Q68.16 -40.77 72.33 -47.94Q76.51 -55.11 83.94 -59.16Q91.38 -63.22 101.23 -63.22Q111.19 -63.22 118.63 -59.16Q126.07 -55.11 130.18 -47.94Q134.29 -40.77 134.29 -31.24Q134.29 -21.76 130.14 -14.41Q125.99 -7.05 118.55 -2.92Q111.11 1.22 101.23 1.22ZM101.23 -11.1Q106.17 -11.1 110.02 -13.6Q113.87 -16.09 116.1 -20.63Q118.33 -25.16 118.33 -31.36Q118.33 -40.52 113.48 -45.71Q108.64 -50.9 101.23 -50.9Q93.85 -50.9 88.99 -45.67Q84.13 -40.44 84.13 -31.36Q84.13 -25.16 86.35 -20.63Q88.58 -16.09 92.45 -13.6Q96.32 -11.1 101.23 -11.1ZM178.83 1.18Q169.99 1.18 164.44 -3Q158.89 -7.17 157.51 -14.55L158.81 -14.71V24.92H143.41V-62H158.36V-48.02L157.19 -48.3Q158.85 -55.23 164.97 -59.22Q171.09 -63.22 179.76 -63.22Q188.11 -63.22 194.25 -59.24Q200.39 -55.27 203.75 -48.1Q207.11 -40.93 207.11 -31.24Q207.11 -21.44 203.59 -14.14Q200.06 -6.85 193.74 -2.84Q187.42 1.18 178.83 1.18ZM174.94 -11.39Q182.31 -11.39 186.73 -16.59Q191.15 -21.8 191.15 -31.16Q191.15 -40.48 186.69 -45.57Q182.23 -50.65 174.78 -50.65Q167.48 -50.65 162.98 -45.49Q158.49 -40.32 158.49 -30.96Q158.49 -21.68 162.98 -16.53Q167.48 -11.39 174.94 -11.39ZM255.42 0Q254.77 -2.47 254.5 -5.39Q254.24 -8.31 254.24 -12.36H253.71V-41.78Q253.71 -46.64 250.98 -49.17Q248.24 -51.71 242.61 -51.71Q237.18 -51.71 233.96 -49.7Q230.74 -47.7 230.01 -43.93H215.3Q216.31 -52.52 223.56 -57.87Q230.82 -63.22 243.14 -63.22Q255.9 -63.22 262.47 -57.42Q269.03 -51.63 269.03 -40.52V-12.36Q269.03 -9.44 269.44 -6.42Q269.84 -3.4 270.69 0ZM233.9 1.22Q224.54 1.22 219.01 -3.46Q213.47 -8.15 213.47 -16.05Q213.47 -24.52 219.67 -29.54Q225.87 -34.57 237.22 -36.23L256.51 -39.15V-29.42L239.73 -26.83Q234.22 -25.98 231.51 -23.83Q228.79 -21.68 228.79 -17.79Q228.79 -14.18 231.32 -12.32Q233.86 -10.46 238.4 -10.46Q244.92 -10.46 249.32 -13.76Q253.71 -17.06 253.71 -21.8L255.38 -12.44Q252.94 -5.75 247.41 -2.27Q241.88 1.22 233.9 1.22ZM282.36 0V-87.53H297.76V0Z"/></svg><div class="a" id="g1" style="left:0;right:0;top:660px;text-align:center;font-size:68px;letter-spacing:-.035em"></div><div class="a" id="g2" style="left:0;right:0;top:770px;text-align:center;font-size:34px;font-weight:400;letter-spacing:0;color:#98a19e"></div></div>
+<div id="gota"></div>
+<script>
+const L = new URLSearchParams(location.search).get('lang') || 'es'
+const T = {
+  es: ['Ves algo bueno', 'La web te enseña una copia', 'Quédate con el original', ['Toda la', 'página.'], ['En un', 'ZIP.'], ['Y también', 'los vídeos.'], 'Quédate con el original.', 'Extensión de Chrome'],
+  en: ['You see something good', 'The page shows you a copy', 'Keep the original', ['The whole', 'page.'], ['In one', 'ZIP.'], ['Videos', 'too.'], 'Keep the original.', 'Chrome extension'],
+  zh: ['看到喜欢的', '网页给你的是缩略图', '留住原件', ['整个', '页面。'], ['存成一个', 'ZIP。'], ['视频', '也一样。'], '留住原件。', 'Chrome 扩展'],
+}[L]
+const $ = (s) => document.querySelector(s), cl = (x) => Math.min(1, Math.max(0, x)), k = (t, a, d) => cl((t - a) / d)
+const ex = (x) => (x >= 1 ? 1 : 1 - 2 ** (-10 * x)), en = (x) => x * x * x, io = (x) => (x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2), mez = (a, b, x) => a + (b - a) * x
+const bota = (x) => { const n = 7.5625, d = 2.75; return x < 1 / d ? n * x * x : x < 2 / d ? n * (x -= 1.5 / d) * x + .75 : x < 2.5 / d ? n * (x -= 2.25 / d) * x + .9375 : n * (x -= 2.625 / d) * x + .984375 }
+const FOTOS = 'luna fuegos nieve machu webb flor sol tilos pluton columbia mapa aldrin emir mandelbrot luna fuegos machu flor webb sol nieve pluton tilos emir'.split(' ')
+$('#mosaico').innerHTML = FOTOS.map((f) => `<img src="../../docs/assets/muro/${f}.webp">`).join('')
+const trozos = (s) => (L === 'zh' ? [s] : s.split(' '))
+const poner = (id, lineas) => { $(id).innerHTML = [lineas].flat().map((l) => `<div>${trozos(l).map((w) => `<span class="pal"><span>${w}</span></span>`).join(' ')}</div>`).join('') }
+;[['#a1', T[0]], ['#b1', T[1]], ['#b2', T[2]], ['#d1', T[3]], ['#d2', T[4]], ['#f1', T[5]], ['#g1', T[6]]].forEach(([i, l]) => poner(i, l)); $('#g2').textContent = T[7]
+if (L !== 'es') { $('#a1').style.fontSize = L === 'zh' ? '170px' : '140px' }
+const palabras = (id, t, entra, sale = 99) => document.querySelectorAll(id + ' .pal>span').forEach((s, i) => { s.style.transform = `translateY(${(1 - ex(k(t, entra + i * .08, .7))) * 125 - en(k(t, sale + i * .03, .3)) * 125}%)` })
+const ver = (id, si) => { $(id).style.visibility = si ? 'visible' : 'hidden' }
+const B = 2.9, D = 6.6, F = 10.6, G = 13.6
+window.DUR = 17
+window.listo = document.fonts.load('600 40px "Noto Sans SC"', '留住').then(() => document.fonts.ready).then(() => Promise.all([...document.images].map((i) => i.decode())))
+window.render = (t) => {
+  ver('#A', t < B); ver('#B', t >= B && t < D); ver('#D', t >= D && t < F); ver('#F', t >= F && t < G); ver('#G', t >= G)
+  // Punto: posición, radio
+  let x = -200, y = -200, r = 0
+  // A · el punto final de la frase
+  $('#mosaico').style.transform = `translate(${-60 * t}px,${-46 * t}px) scale(${1.12 - t * .03})`
+  palabras('#a1', t, .15)
+  const fin = $('#a1 .pal:last-child').getBoundingClientRect(), base = fin.bottom - (L === 'zh' ? .3 : .345) * parseFloat(getComputedStyle($('#a1')).fontSize)
+  if (t < B) { r = 17; x = fin.right + 22; y = mez(-60, base, bota(k(t, .75, .75))); const c = io(k(t, 2.35, .55)); x = mez(x, 360, c); y = mez(y, 650, c); r = mez(r, 34, c); $('#a1').style.opacity = 1 - en(k(t, 2.45, .35)); $('#velo').style.opacity = 1; $('#mosaico').style.opacity = 1 - k(t, 2.5, .4) }
+  // B · tira de la imagen: de la copia al original
+  if (t >= B && t < D) {
+    palabras('#b1', t, B, B + 1.25); palabras('#b2', t, B + 1.5)
+    $('#comp').style.opacity = ex(k(t, B, .4)); $('#comp').style.transform = `scale(${mez(.97, 1.02, k(t, B, D - B))})`
+    const v = io(k(t, B + 1.15, 1.35)), px = v * 100
+    $('#orig').style.clipPath = `inset(0 ${100 - px}% 0 0)`; $('#raya').style.left = px + '%'; $('#raya').style.opacity = v < 1 ? 1 : 0
+    const caja = $('#comp').getBoundingClientRect(); x = caja.left + caja.width * v; y = 650; r = 34
+    const c = io(k(t, D - .95, .45)); x = mez(x, 960, c); y = mez(y, 540, c)
+    r = mez(34, 1200, en(k(t, D - .5, .5)))
+  }
+  // C · la página entera, en un ZIP
+  if (t >= D && t < F) {
+    const e = ex(k(t, D, .9)); $('#d0').style.transform = `translateY(${(1 - e) * 1100 - k(t, D, F - D) * 40 - io(k(t, D + 1.7, .8)) * 330}px)`
+    $('#dl').style.opacity = k(t, D + 1.95, .15)
+    palabras('#d1', t, D + .2, D + 1.7); palabras('#d2', t, D + 2)
+  }
+  // D · los vídeos: el botón, y la barra que avanza
+  if (t >= F && t < G) {
+    const e = ex(k(t, F, .8)); $('#f0').style.transform = `translateX(${(1 - e) * -900}px) scale(${mez(1, 1.05, k(t, F, G - F))})`
+    $('#fb').style.opacity = k(t, F + 1.35, .12); palabras('#f1', t, F + .25)
+    const c = $('#f0').getBoundingClientRect(), k1 = io(k(t, F + .5, .7)), k2 = k(t, F + 1.2, .3)
+    x = mez(1900, c.left + c.width * .43, k1); y = mez(1150, c.top + c.height * .829, k1); r = 30 * (1 - .3 * Math.sin(k2 * Math.PI)) * (1 - ex(k(t, F + 1.5, .3))); if (t < F + .5) r = 0
+    $('#gota').style.boxShadow = '0 0 0 6px #0e1110'
+  } else $('#gota').style.boxShadow = 'none'
+  // E · cae dentro de la C
+  if (t >= G) {
+    const e = ex(k(t, G + .5, .7)); $('#ce').style.transform = `scale(${mez(.6, 1, e)})`; $('#ce').style.transformOrigin = '50px 50px'; $('#ce').style.opacity = k(t, G + .5, .12)
+    $('#nom').style.opacity = ex(k(t, G + .85, .6)); $('#nom').setAttribute('transform', `translate(${mez(104, 124, ex(k(t, G + .85, .7)))} 90)`)
+    palabras('#g1', t, G + 1.2); $('#g2').style.opacity = ex(k(t, G + 1.6, .6))
+    x = 528 + 62 * 2; y = 340 + 59 * 2; r = 32; y = mez(-80, y, bota(k(t, G, .75)))
+  }
+  const g = $('#gota').style; g.transform = `translate(${x}px,${y}px) scale(${r / 50})`; g.visibility = r > 0 ? 'visible' : 'hidden'
+}
+</script>
