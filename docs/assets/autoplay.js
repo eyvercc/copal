@@ -4,6 +4,7 @@
 // Original: ~/.claude/skills/diseno/reproductor. Se cambia allí y se copia.
 // · Arranca al quedar a la vista, con sonido si el navegador lo deja; si no, en silencio hasta el primer clic o tecla.
 // · Se pausa en cuanto la persona empieza a desplazarse y sigue cuando el video vuelve a quedar a la vista.
+// · En pantallas estrechas los mandos van arriba, para no tapar los subtítulos del video.
 // · Clic en el cuadro: pausa o reproduce. No se puede adelantar: la línea solo acompaña.
 // Los estilos van en una hoja construida: la CSP de alguna web no admite <style>.
 (() => {
@@ -22,9 +23,9 @@
 .rep>video{cursor:pointer}
 .rep>video:focus-visible{outline:3px solid var(--rep);outline-offset:4px}
 .rep-velo{position:absolute;inset:auto 0 0;height:72px;pointer-events:none;border-radius:inherit;border-top-left-radius:0;border-top-right-radius:0;background:linear-gradient(#0000,#0000003d);opacity:0;transition:opacity .3s}
-.rep-linea{position:absolute;left:20px;right:20px;bottom:12px;height:3px;border-radius:9px;background:#ffffff59;box-shadow:0 0 0 .5px #0003;overflow:hidden;pointer-events:none}
-.rep-linea i{display:block;height:100%;border-radius:9px;background:var(--rep);transform:scaleX(0);transform-origin:0 50%}
-.rep-mandos{position:absolute;right:16px;bottom:26px;z-index:3;display:flex;align-items:center;padding:3px;border-radius:99px;${vidrio};box-shadow:inset 0 1px 0 #ffffff3d,inset 0 0 0 1px #ffffff1f,0 10px 30px #0000004d;transition:opacity .35s,transform .35s cubic-bezier(.23,1,.32,1)}
+.rep-linea{position:absolute;left:20px;right:20px;bottom:14px;height:4px;border-radius:9px;background:#ffffff47;box-shadow:0 0 0 .5px #0000002e,0 1px 6px #00000040;overflow:hidden;pointer-events:none;transition:height .3s cubic-bezier(.23,1,.32,1)}
+.rep-linea i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--rep) calc(100% - 72px),color-mix(in srgb,var(--rep) 35%,#fff));transform:translateX(-100%)}
+.rep-mandos{position:absolute;right:16px;bottom:32px;z-index:3;display:flex;align-items:center;padding:3px;border-radius:99px;${vidrio};box-shadow:inset 0 1px 0 #ffffff3d,inset 0 0 0 1px #ffffff1f,0 10px 30px #0000004d;transition:opacity .35s,transform .35s cubic-bezier(.23,1,.32,1)}
 .rep-mandos button{display:flex;align-items:center;justify-content:center;gap:9px;width:auto;min-width:44px;height:44px;min-height:44px;margin:0;padding:0 11px;border:0;border-radius:99px;background:none;color:inherit;font-family:inherit;font-size:14px;font-weight:600;line-height:1;letter-spacing:0;white-space:nowrap;cursor:pointer;transition:background-color .2s,transform .15s}
 .rep-mandos button:active{transform:scale(.94)}
 .rep-mandos button:focus-visible,.rep-nivel:has(:focus-visible){outline:2px solid var(--rep-icono);outline-offset:1px}
@@ -47,6 +48,7 @@
 .rep[data-quieto] .rep-play{opacity:1;transform:none}
 .rep:is([data-quieto],[data-forzado],:hover) .rep-velo{opacity:1}
 @media(hover:hover){
+.rep:hover .rep-linea{height:6px}
 .rep-mandos button:hover{background:#ffffff26}
 .rep[data-forzado] .rep-sonido:hover{background:color-mix(in srgb,var(--rep) 86%,#fff)}
 .rep:not([data-forzado]) .rep-mandos:is(:hover,:has(:focus-visible)) .rep-nivel,.rep[data-ajusta] .rep-nivel{width:81px;margin:0 8px 0 2px;opacity:1}
@@ -54,14 +56,14 @@
 .rep[data-solo-imagen]:not([data-quieto],[data-forzado]) .rep-velo{opacity:0}
 .rep[data-solo-imagen]:not([data-quieto])>video{cursor:none}}
 @media(hover:none){.rep-nivel{display:none}}
-@media(max-width:560px){.rep-linea{left:14px;right:14px;bottom:8px}.rep-mandos{right:10px;bottom:18px;padding:2px}.rep-play{width:64px;height:64px;margin:-32px}.rep-play svg{width:26px;height:26px}}
+@media(max-width:560px){.rep-linea{left:14px;right:14px;bottom:10px}.rep-mandos{right:10px;top:10px;bottom:auto;padding:2px}.rep-play{width:64px;height:64px;margin:-32px}.rep-play svg{width:26px;height:26px}}
 .rep:is(:fullscreen,.rep-completa){display:block!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;border-radius:0!important;background:#000!important}
 .rep.rep-completa{position:fixed!important;inset:0;padding:0;border:0;overflow:hidden;z-index:2147483000;height:100dvh!important}
 .rep:is(:fullscreen,.rep-completa)>video{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:0!important;background:#000!important;transform:none!important}
-.rep:is(:fullscreen,.rep-completa) .rep-mandos{right:max(24px,env(safe-area-inset-right));bottom:max(36px,env(safe-area-inset-bottom))}
+.rep:is(:fullscreen,.rep-completa) .rep-mandos{right:max(24px,env(safe-area-inset-right));top:auto;bottom:max(36px,env(safe-area-inset-bottom))}
 @keyframes rep-onda{0%,100%{opacity:.25}50%{opacity:1}}
 @media(prefers-reduced-transparency:reduce){.rep-mandos,.rep-play{background:var(--rep-fondo);-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media(prefers-reduced-motion:reduce){.rep-mandos,.rep-mandos *,.rep-play{transition:none!important;animation:none!important}}`)
+@media(prefers-reduced-motion:reduce){.rep-linea,.rep-mandos,.rep-mandos *,.rep-play{transition:none!important;animation:none!important}}`)
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, hoja]
 
   const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
@@ -128,14 +130,13 @@
       // Sin sonido se leen los subtítulos, si el video los trae.
       for (const s of Array.from(v.textTracks)) {
         s.mode = mudo ? 'showing' : 'hidden'
-        // Fuera de los mandos: arriba en un cuadro pequeño, sobre la línea en uno grande.
-        for (const c of Array.from(s.cues || [])) { c.snapToLines = false; c.line = caja.clientWidth < 560 ? 5 : 82 }
+        for (const c of Array.from(s.cues || [])) { c.snapToLines = false; c.line = 82 }
       }
     }
     const avanza = () => {
       const p = v.ended ? 1 : avance(v.duration ? v.currentTime / v.duration : 0)
       relleno.style.transition = p < antes || v.paused ? 'none' : 'transform .28s linear'
-      relleno.style.transform = `scaleX(${p})`; antes = p
+      relleno.style.transform = `translateX(${(p - 1) * 100}%)`; antes = p
     }
     // Ampliar dentro de la página: el popover lo saca de cualquier ancestro con transform. Al volver, la página sigue donde estaba.
     let altura = 0
