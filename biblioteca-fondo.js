@@ -2,7 +2,7 @@ const CLAVE_RECURSO = 'recurso-'
 const MENU_TEXTO = 'copal-guardar-texto'
 const URL_BIBLIOTECA = chrome.runtime.getURL('biblioteca.html')
 const URL_PANEL = chrome.runtime.getURL('panel.html')
-const AVISO_MOTOR = MEDIOS.tienda ? 'Hace falta el motor de vídeo, un programa aparte: está en eyvercc.github.io/p/copal.' : 'Falta actualizar el motor: sigue el paso de la pestaña que se ha abierto y repite.'
+const AVISO_MOTOR = MEDIOS.tienda ? 'Hace falta el motor de vídeo, un programa aparte: está en eyver.top/p/copal.' : 'Falta actualizar el motor: sigue el paso de la pestaña que se ha abierto y repite.'
 
 async function carpetas() {
   return chrome.storage.local.get({ carpetas: ['General'], activa: 'General' })

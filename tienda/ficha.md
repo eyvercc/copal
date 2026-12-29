@@ -1,6 +1,6 @@
 # Chrome Web Store listing
 
-Package: `dist/copal-tienda.zip` (`node tienda.mjs`). Privacy policy: https://eyvercc.github.io/copal/privacidad/ · Website: https://eyvercc.github.io/p/copal/ · Category: Tools · Language: Spanish.
+Package: `dist/copal-tienda.zip` (`node tienda.mjs`). Privacy policy: https://eyver.top/copal/privacidad/ · Website: https://eyver.top/p/copal/ · Category: Tools · Language: Spanish.
 
 ## Summary
 
@@ -34,7 +34,7 @@ GUARDADOS
 Reúne archivos en carpetas, con etiquetas y notas, y busca entre ellos.
 
 ALGUNOS VÍDEOS NECESITAN EL MOTOR
-Los vídeos en streaming, los de algunas redes y la transcripción usan un programa aparte, gratuito y opcional: eyvercc.github.io/p/copal. Lo demás funciona sin instalar nada.
+Los vídeos en streaming, los de algunas redes y la transcripción usan un programa aparte, gratuito y opcional: eyver.top/p/copal. Lo demás funciona sin instalar nada.
 
 Sin cuenta, sin servidor y sin analítica: todo ocurre en tu equipo.
 
@@ -78,7 +78,7 @@ No, I am not using remote code.
 
 All of it stays on the user's device. The three certifications (no sale to third parties, no use unrelated to the single purpose, no use for creditworthiness or lending) apply.
 
-Privacy policy: https://eyvercc.github.io/copal/privacidad/
+Privacy policy: https://eyver.top/copal/privacidad/
 
 ## Distribution tab
 

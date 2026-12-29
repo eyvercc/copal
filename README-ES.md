@@ -12,7 +12,7 @@
   </p>
 
   <p>
-    <a href="https://eyvercc.github.io/copal/">Web</a> ·
+    <a href="https://eyver.top/copal/">Web</a> ·
     <a href="https://github.com/eyvercc/copal/releases/latest/download/copal.zip">Descargar</a> ·
     <a href="#funciones">Funciones</a> ·
     <a href="#instalación">Instalación</a> ·
@@ -249,7 +249,7 @@ Pruebas de las funciones puras: `node --test test/`. Motor: `python motor/test_m
 | `iconos/` | `copal.svg` y los iconos PNG |
 | `marca/` | logo, tokens, guía de marca y vídeo |
 | `test/` | pruebas unitarias, de punta a punta, en webs reales y capturas |
-| `docs/` | la [web](https://eyvercc.github.io/p/copal/), las imágenes del README (`docs/imagenes/`) y lo que las genera (`docs/fuente/`) |
+| `docs/` | la [web](https://eyver.top/p/copal/), las imágenes del README (`docs/imagenes/`) y lo que las genera (`docs/fuente/`) |
 
 </details>
 

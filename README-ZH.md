@@ -12,7 +12,7 @@
   </p>
 
   <p>
-    <a href="https://eyvercc.github.io/copal/">网站</a> ·
+    <a href="https://eyver.top/copal/">网站</a> ·
     <a href="https://github.com/eyvercc/copal/releases/latest/download/copal.zip">下载</a> ·
     <a href="#功能">功能</a> ·
     <a href="#安装">安装</a> ·
@@ -251,7 +251,7 @@ node --test test/
 | `iconos/` | `copal.svg` 和 PNG 图标 |
 | `marca/` | 标志、设计变量、品牌指南和视频 |
 | `test/` | 单元测试、端到端测试、真实网站测试和截图脚本 |
-| `docs/` | [网站](https://eyvercc.github.io/p/copal/)、README 图片（`docs/imagenes/`）及其生成源（`docs/fuente/`） |
+| `docs/` | [网站](https://eyver.top/p/copal/)、README 图片（`docs/imagenes/`）及其生成源（`docs/fuente/`） |
 
 </details>
 

@@ -302,7 +302,7 @@ function contar() {
   $('#btn-bajar').disabled = !elegidos.size || !datos
 }
 
-const FALTA_MOTOR = M.tienda ? 'este vídeo necesita el motor, un programa aparte: está en eyvercc.github.io/p/copal' : 'este vídeo pide el motor: actívalo en Ajustes → Motor de vídeo'
+const FALTA_MOTOR = M.tienda ? 'este vídeo necesita el motor, un programa aparte: está en eyver.top/p/copal' : 'este vídeo pide el motor: actívalo en Ajustes → Motor de vídeo'
 
 // El motor queda encendido mientras el panel está abierto: arrancar Python y yt-dlp cuesta más de un segundo.
 let puerto = null, primerId = 0
@@ -371,7 +371,7 @@ function motor(pedidos, p, conOtraVia = () => false) {
           rendir(M.tienda ? pendientes : [...pendientes].filter(conOtraVia), FALTA_MOTOR)
           if (pendientes.size) esperarMotor()
         } else if (++caidas < 2) lanzar() // un cierre suelto se arregla arrancándolo otra vez
-        else rendir(pendientes, M.tienda ? 'el motor de vídeo se cerró: vuelve a instalarlo desde eyvercc.github.io/p/copal' : 'el motor de vídeo se cerró: reinstálalo en Ajustes → Motor de vídeo')
+        else rendir(pendientes, M.tienda ? 'el motor de vídeo se cerró: vuelve a instalarlo desde eyver.top/p/copal' : 'el motor de vídeo se cerró: reinstálalo en Ajustes → Motor de vídeo')
         return
       }
       m = { ...m, id: m.id - base }
