@@ -46,7 +46,7 @@ try {
       let oir
       return { disconnect() {}, onDisconnect: { addListener() {} }, onMessage: { addListener: (f) => { oir = f } }, postMessage(m) {
         if ('adelantar' in m) return void window.__adelantos.push(m.adelantar)
-        if (m.preparar || m.revelar) return
+        if (m.preparar || m.revelar || m.capacidad) return
         window.__pedidos.push(m)
         setTimeout(() => oir(window.__falla ? { id: m.id, estado: 'error', error: 'x' } : { id: m.id, estado: 'listo', archivos: ['C:/v.m4a'] }), 20)
       } }

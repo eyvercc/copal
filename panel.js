@@ -152,7 +152,41 @@ $('#btn-seguir').onclick = async () => {
 
 const duracion = (s) => (s = Math.round(s), `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`)
 
-/** Miniatura de la tarjeta. Un vídeo con archivo se ve en movimiento al pasar el ratón (o siempre, con auto). */
+/** Una respuesta del motor, fuera de las descargas. No abre su instalación si falta. */
+const preguntar = (m) => new Promise((bien, mal) => {
+  const id = primerId++
+  const oir = (r) => {
+    if (r.caido === undefined && (r.id !== id || r.estado === 'progreso')) return
+    oyentes.delete(oir)
+    r.estado === 'listo' ? bien(r) : mal(new Error(r.error || 'sin motor'))
+  }
+  oyentes.add(oir)
+  try { conectar().postMessage({ id, ...m }) } catch (e) { oyentes.delete(oir); mal(e) }
+})
+// Un motor anterior no conoce estos modos y descargaría el vídeo: antes se le pregunta la versión.
+const VISTA_DESDE = { 'vista-directa': 5, 'vista-video': 4 }
+
+/** De dónde sale el vídeo de una miniatura, de lo más directo a lo más lento. Vacío si no lleva a ninguno. */
+function fuentesDe(i) {
+  const esVideo = i.tipo === 'video', lleva = i.stream ? i.pagina : esVideo ? '' : M.videoDeMiniatura(i.url) || (i.duracion || M.publicacion(i.lleva)?.video ? i.lleva : '') // la portada de un vídeo
+  if ((!esVideo && !lleva) || M.vetada(lleva || i.url)) return []
+  const p = { ...pedido(i), url: lleva || i.url }, host = datos.host
+  const delMotor = (modo) => VISOR.recordar(modo + p.url, async () => {
+    if ((await preguntar({ capacidad: true })).version < VISTA_DESDE[modo]) throw new Error('motor antiguo')
+    const { preview } = await preguntar({ ...p, modo })
+    return M.esRedLocal(preview, host) ? '' : preview
+  })
+  // En Instagram, con la sesión de la propia pestaña.
+  const sesion = lleva && enInstagram() && M.instagram(lleva) && VISOR.recordar(`sesion${lleva}`, async () => (await conSesion([lleva])).get(lleva)?.find((m) => m.tipo === 'video')?.url || '')
+  return [!lleva && i.url, lleva && delMotor('vista-directa'), sesion, delMotor('vista-video')].filter(Boolean)
+}
+const enGrande = (i) => ({
+  imagen: i.tipo === 'video' ? i.poster : i.vista || i.url, original: i.tipo === 'video' ? '' : i.url, fuentes: fuentesDe(i), ancho: i.ancho, alto: i.alto,
+  texto: [i.duracion && duracion(i.duracion), i.ancho && i.alto && !i.stream && !(i.tipo !== 'video' && i.duracion) && `${i.ancho}×${i.alto}`].filter(Boolean).join(' · '),
+  falla: i.tipo === 'video' ? 'Este sitio no deja ver el vídeo aquí.' : '',
+})
+
+/** Miniatura de la tarjeta. Con auto, un vídeo se reproduce solo. */
 function vista(i, auto = false) {
   const caja = document.createElement('div')
   caja.className = 'thumb'
@@ -172,10 +206,6 @@ function vista(i, auto = false) {
     Object.assign(v, { src: i.url, muted: true, loop: true, playsInline: true, preload: auto || !i.poster ? 'metadata' : 'none', poster: i.poster || '', autoplay: auto })
     v.onerror = () => conImagen(i.poster)
     poner(v)
-    if (!auto) {
-      caja.onpointerenter = () => v.play().catch(() => {})
-      caja.onpointerleave = () => v.pause()
-    }
   } else conImagen(esVideo ? i.poster : i.vista || i.url)
   if (esVideo) {
     const marca = Object.assign(document.createElement('span'), { className: 'play', textContent: `▶\uFE0E${i.duracion ? ` ${duracion(i.duracion)}` : ''}` })
@@ -202,6 +232,14 @@ chrome.storage.onChanged.addListener((c, zona) => {
   releer = setTimeout(leerHechos, 200)
 })
 const ICONO_HECHO = { Descargado: 'M12 4v11m-5-5 5 5 5-5M5 20h14', Guardado: 'M7 4h10v16l-5-4-5 4z' }
+
+async function enSuSitio(caja, i) {
+  const v = Object.assign(document.createElement('video'), { poster: i.poster || '' })
+  await new Promise((r) => setTimeout(r, 600)) // al ir pasando vídeos en un feed, no se piden todos
+  const hace = () => caja.isConnected
+  if (hace() && await VISOR.reproducir(v, fuentesDe(i), hace) && hace()) caja.firstChild.replaceWith(v)
+  else v.removeAttribute('src')
+}
 
 let ancla = null // desde dónde cuenta Mayús + clic
 function tarjeta(i) {
@@ -239,7 +277,11 @@ function tarjeta(i) {
 
   const dato = datoDe(i)
   if (dato) t.append(Object.assign(document.createElement('span'), { className: 'dato', textContent: dato }))
-  t.append(vista(i), info, ver, check)
+  const caja = vista(i)
+  t.append(caja, info, ver, check)
+  // El vídeo abierto se reproduce en su propio recuadro, que ya es grande; el resto, en el visor.
+  if (i.foco && i.tipo === 'video') enSuSitio(caja, i)
+  else VISOR.en(ver, () => enGrande(i))
   if (hecho) {
     const marca = Object.assign(document.createElement('span'), { className: 'hecho' })
     for (const [k, d] of Object.entries(ICONO_HECHO)) if (hecho.includes(k)) {

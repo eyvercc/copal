@@ -174,13 +174,16 @@ with tempfile.TemporaryDirectory() as tmp:
         r = hablar(pedir(1, url=f'{web}/disco/sonoro.mp4', original=True), pedir(2, url=f'{web}/disco/sonoro.mp4'), pedir(3, url=f'{web}/disco/mudo.mp4', original=True))
         assert [Path(r[n]['archivos'][0]).suffix for n in (1, 2)] == ['.m4a', '.mp3'], r
         assert 'sonido' in r[3]['error'], r[3]
+        vista = hablar({'id': 1, 'modo': 'vista-directa', 'url': f'{web}/disco/sonoro.mp4'}, {'id': 2, 'modo': 'vista-directa', 'url': 'file:///etc/hosts'},
+                       {'id': 3, 'modo': 'vista-directa', 'url': f'{web}/pagina', 'manifiestos': [f'{web}/siguiente.m3u8', f'{web}/abierto-1080.m3u8', f'{web}/abierto-240.m3u8'], 'duracion': 20})
+        assert vista[1]['preview'] == f'{web}/disco/sonoro.mp4' and 'preview' not in vista[2] and vista[3]['preview'] == f'{web}/abierto-1080.m3u8', vista
         trozos_mp4 = Path(tmp) / 'trozos.mp4'
         motor.subprocess.run([motor.ffmpeg(), '-v', 'error', '-i', str(sonoro), '-c', 'copy', '-movflags', 'frag_keyframe+empty_moov', str(trozos_mp4)], check=True)
         r = hablar({'id': 1, 'url': f'{web}/disco/trozos.mp4', **base})
         assert motor.fragmentado(trozos_mp4) and not motor.fragmentado(r[1]['archivos'][0]), 'en trozos, VLC salta con la imagen rota'
         assert len(motor.subprocess.run([motor.ffmpeg(), '-v', 'error', '-i', r[1]['archivos'][0], '-map', '0', '-f', 'framemd5', '-'], capture_output=True).stdout.splitlines()) > 60, 'con toda su imagen y su sonido'
     assert motor.conocido('https://www.youtube.com/watch?v=aqz-KE-bpKQ') and not motor.conocido('https://example.com/')
-    assert hablar({'id': 0, 'capacidad': True})[0]['version'] == 4
+    assert hablar({'id': 0, 'capacidad': True})[0]['version'] == 5
     pagina = r'''<a href="/shorts/OtroVideo99">x</a><a href="/feed/BaW_jenozKc">y</a><a href="https://youtu.be/BaW_jenozKc">z</a>{"u":"https:\/\/www.youtube.com\/watch?v=BaW_jenozKc&amp;t=1"}'''
     lector, motor.leer_lista = motor.leer_lista, lambda *_: pagina
     try:

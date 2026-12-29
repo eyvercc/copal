@@ -761,6 +761,32 @@ def vista_video(pedido):
         return 'data:video/mp4;base64,' + base64.b64encode(salida.read_bytes()).decode('ascii')
 
 
+def vista_directa(pedido):
+    """Dirección del propio vídeo, para verlo entero en el navegador sin bajarlo ni recodificarlo."""
+    url, pagina = pedido.get('url'), pedido.get('pagina')
+    if not es_web(url):
+        raise ValueError('vista de vídeo no disponible')
+    opciones = opciones_lectura(url, pagina)
+    # 720p se ve nítido en el panel y empieza enseguida. HEVC no se abre en todos los equipos.
+    suelto = '[protocol~="^https?$"][vcodec!~=?"^(hev|hvc|h265|bytevc)"]'
+    opciones['format'] = f'bestvideo*[height<=?720]{suelto}/bestvideo*{suelto}/best'
+    listas = [u for u in (pedido.get('manifiestos') or [])[-40:] if es_web(u)]
+    with LECTURAS, yt_dlp.YoutubeDL(opciones) as ydl:
+        if listas and not conocido(url):
+            directa = maestro(ydl, listas, opciones.get('http_headers', {}), pedido.get('duracion'))
+        else:
+            info = leer_pagina(ydl, url, False)
+            if pedido.get('sinAdultos') is True and (info.get('age_limit') or 0) >= 18:
+                raise ValueError('vista de vídeo no disponible')
+            info = ydl.process_ie_result(info, download=False)
+            while info.get('entries'):
+                info = next(iter(info['entries']))
+            directa = info.get('url')
+    if not es_web(directa):
+        raise ValueError('vista de vídeo no disponible')
+    return directa
+
+
 def extracto_archivo(archivo):
     try:
         with open(archivo, encoding='utf-8', errors='replace') as texto:
@@ -790,6 +816,9 @@ def servir(entrada, salida):
                 archivos = []
             elif pedido.get('modo') == 'vista-video':
                 enviar({'id': ident, 'estado': 'listo', 'preview': vista_video(pedido)})
+                return
+            elif pedido.get('modo') == 'vista-directa':
+                enviar({'id': ident, 'estado': 'listo', 'preview': vista_directa(pedido)})
                 return
             elif pedido.get('modo') == 'listar-subtitulos':
                 _, pistas = pistas_youtube(pedido.get('url'))
@@ -827,7 +856,7 @@ def servir(entrada, salida):
                 break
             mensaje = json.loads(cuerpo)
             if mensaje.get('capacidad') is True:
-                enviar({'id': mensaje.get('id'), 'estado': 'listo', 'version': 4})
+                enviar({'id': mensaje.get('id'), 'estado': 'listo', 'version': 5})
             elif 'preparar' in mensaje:
                 preparar(mensaje['preparar'])
             elif 'adelantar' in mensaje:

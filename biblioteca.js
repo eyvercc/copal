@@ -24,6 +24,7 @@ const informar = (texto) => { $('#estado').textContent = texto }
 async function pedir(copal, datos) {
   const r = await chrome.runtime.sendMessage({ copal, ...datos })
   if (!r || r.error) throw new Error(r?.error || 'Vuelve a cargar Copal e inténtalo de nuevo.')
+  return r
 }
 
 function elemento(etiqueta, texto) {
@@ -292,7 +293,11 @@ async function pintarVista(fila, clave, r, nombre, acciones) {
     }
     fila.prepend(medio)
   } else if (portada || (copia && ['imagen', 'gif'].includes(r.tipo))) {
-    fila.prepend(imagen(portada || copia))
+    const img = imagen(portada || copia)
+    fila.prepend(img)
+    const pedirVista = (modo) => VISOR.recordar(modo + clave, async () => (await pedir('ver', { clave, modo })).preview)
+    VISOR.en(img, () => ({ imagen: img.currentSrc || img.src, ancho: img.naturalWidth, alto: img.naturalHeight,
+      ...(video && { fuentes: [pedirVista('vista-directa'), pedirVista('vista-video')], falla: 'Este sitio no deja ver el vídeo aquí.' }) }))
   }
   if (r.importado && copia) {
     const guardar = elemento('a', 'Descargar archivo')

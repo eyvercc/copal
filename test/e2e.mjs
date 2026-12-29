@@ -32,7 +32,7 @@ try {
     chrome.runtime.connectNative = () => {
       let oir
       return { disconnect() {}, onDisconnect: { addListener() {} }, onMessage: { addListener: (f) => { oir = f } }, postMessage(m) {
-        if (m.preparar || 'adelantar' in m || m.revelar) return
+        if (m.preparar || 'adelantar' in m || m.revelar || m.capacidad) return
         window.__pedidos.push(m)
         setTimeout(() => { oir({ id: m.id, estado: 'progreso', bytes: 1, total: 2, fase: 'bajando' }); oir(m.url.endsWith('.mp4') || (window.__cerrado && m.url.includes('instagram')) ? { id: m.id, estado: 'error', error: 'x' } : { id: m.id, estado: 'listo', archivos: ['C:/v.mp4'] }) }, 20)
       } }

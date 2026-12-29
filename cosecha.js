@@ -103,7 +103,7 @@ var COSECHA = globalThis.COSECHA || (() => {
     const datos = ficha(el)
     if (!esImg && isFinite(el.duration)) datos.duracion = el.duration
     l.set(url, { n: antes?.n ?? ++orden, ...antes, url, respaldos, vista: esImg ? el.currentSrc || origen : '', tipo: M.tipoDe(url, esImg ? 'img' : 'video'), ancho, alto,
-      poster: esImg ? '' : abs(el.poster || '') , ...datos, y: r.width ? altura(r) : antes?.y, leido: !!(datos.vistas || datos.likes || datos.fecha) })
+      poster: esImg ? '' : abs(el.poster || '') , ...datos, lleva: abs(el.closest('a[href]')?.getAttribute('href') ?? 'x:'), y: r.width ? altura(r) : antes?.y, leido: !!(datos.vistas || datos.likes || datos.fecha) })
   }
   /** Portada puesta como fondo CSS en el enlace a su publicación: así pinta Instagram la pestaña de reels. */
   function anotarFondo(el) {

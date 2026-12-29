@@ -23,7 +23,7 @@ const esperando = new Map()
 
 function enviarTrabajo(sesion, id, cliente) {
   const nuevo = ['subtitulos', 'listar-subtitulos'].includes(cliente.pedido.modo)
-  if (sesion.version >= (cliente.pedido.modo === 'vista-video' ? 4 : nuevo ? 3 : 2)) sesion.puerto.postMessage({ id, ...cliente.pedido })
+  if (sesion.version >= (cliente.pedido.modo === 'vista-directa' ? 5 : cliente.pedido.modo === 'vista-video' ? 4 : nuevo ? 3 : 2)) sesion.puerto.postMessage({ id, ...cliente.pedido })
   else {
     esperando.delete(id)
     cliente.reject(new Error(AVISO_MOTOR))
@@ -50,7 +50,8 @@ function trabajoNativo(pedido) {
     puerto.onDisconnect.addListener(() => {
       const motivo = chrome.runtime.lastError?.message
       if (conexion !== sesion) return
-      if (MOTOR.falta(motivo) && !MEDIOS.tienda) MOTOR.abrir()
+      // mirar una miniatura no abre pestañas: solo lo que se pidió con un clic
+      if (MOTOR.falta(motivo) && !MEDIOS.tienda && [...esperando.values()].some((c) => !c.pedido.callado)) MOTOR.abrir()
       clearTimeout(sesion.inactividad)
       conexion = null
       for (const cliente of esperando.values()) cliente.reject(new Error(AVISO_MOTOR))
@@ -344,6 +345,14 @@ const cambiarRecurso = (clave, cambios) => enBiblioteca(async () => {
   if (ahora) await chrome.storage.local.set({ [clave]: { ...ahora, ...cambios } })
 })
 
+/** Dirección con la que se ve un vídeo guardado del que no hay copia. */
+async function verGuardado({ clave, modo }) {
+  const r = String(clave).startsWith(CLAVE_RECURSO) && (await chrome.storage.local.get(clave))[clave]
+  const url = r?.marcador && r.tipo === 'video' && (MEDIOS.plataforma(r.fuente)?.url || r.recurso)
+  if (!url || !['vista-directa', 'vista-video'].includes(modo)) throw new Error('Esa entrada no tiene vídeo que ver.')
+  return trabajoNativo({ url, pagina: r.fuente, modo, callado: true })
+}
+
 /** Lo que se dice en un vídeo guardado, dentro de su propia entrada: así se busca y se compara con sus cifras. */
 async function transcribirGuardado({ clave }) {
   const r = String(clave).startsWith(CLAVE_RECURSO) && (await chrome.storage.local.get(clave))[clave]
@@ -384,6 +393,7 @@ async function gestionarBiblioteca(m, sender) {
   if (m.copal === 'guardar-elegido') { await guardarElegido(m); return {} }
   if (m.copal === 'anotar-bajados') { await anotarBajados(m.huellas); return {} }
   if (m.copal === 'transcribir') { await transcribirGuardado(m); return {} }
+  if (m.copal === 'ver') return { preview: await verGuardado(m) }
   if (m.copal === 'bajar') { await bajarGuardado(m); return {} }
   if (m.copal === 'importar') {
     const { clave, nombre, tipo, formato, bytes, extracto, carpeta } = m

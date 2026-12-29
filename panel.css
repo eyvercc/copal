@@ -116,7 +116,8 @@ main h2 { font-size: 13px; font-weight: 500; color: var(--gris); }
 #grid-foco .tile:has(.play), #grid-foco .tile:only-child { grid-column: 1 / -1; }
 #grid-foco .tile:has(.play) { order: -1; }
 #grid-foco .tile:has(.play) .thumb, #grid-foco .tile:only-child .thumb, #grid-foco .tile:has(.play) .ver, #grid-foco .tile:only-child .ver { aspect-ratio: 16 / 9; }
-#grid-foco .tile:only-child .thumb img { object-fit: contain; }
+#grid-foco .tile:only-child .thumb img, #grid-foco .thumb video { object-fit: contain; }
+#grid-foco .tile:has(.play) .thumb { background: #0e1110; }
 .info { display: flex; align-items: center; gap: 6px; min-height: 24px; font-size: 12px; }
 .info b { font-weight: 600; }
 .info .muted { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }

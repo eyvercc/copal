@@ -247,6 +247,12 @@ var MEDIOS = (() => {
     return null
   }
 
+  /** Vídeo de YouTube del que es una miniatura: su clave va en la dirección. '' si no lo es. */
+  function videoDeMiniatura(u) {
+    const p = url(u), id = /(^|\.)(ytimg|youtube)\.com$/.test(p?.hostname || '') && p.pathname.match(/^\/vi(?:_webp)?\/([\w-]{11})\//)?.[1]
+    return id ? `https://www.youtube.com/watch?v=${id}` : ''
+  }
+
   /** Publicación de una red a la que lleva un enlace: su clave une cada miniatura con sus cifras. */
   function publicacion(u) {
     const pl = plataforma(u)
@@ -460,6 +466,6 @@ var MEDIOS = (() => {
     return w > 0 && h > 0 && w * h >= 0.8 * b.width * b.height
   }
 
-  return { tienda: TIENDA, plataforma, vetada, motivo, seguirAdultos, paginaAdulta, get sinAdultos() { return sinAdultos }, esPerfil, esFeed, direccion, fechaDeId, segundos, dura, perfilDe, visitar, nuevas, autorDe, carpetaAutor, etiquetas, resultados, ajusteIconos, publicacion, huella, mejorSrcset, original, originales, disponible, formato, numero, leerMetricas, destacar, clasificar, tipoDe, esRedLocal, esStreaming, instagram, mediosInstagram, videosInstagram, enlaces, miniaturaYouTube, ordenar, nombreArchivo, nombrePagina, slug, secciones, secuencias, cubre }
+  return { tienda: TIENDA, plataforma, vetada, motivo, seguirAdultos, paginaAdulta, get sinAdultos() { return sinAdultos }, esPerfil, esFeed, direccion, fechaDeId, segundos, dura, perfilDe, visitar, nuevas, autorDe, carpetaAutor, etiquetas, resultados, ajusteIconos, publicacion, huella, mejorSrcset, original, originales, disponible, formato, numero, leerMetricas, destacar, clasificar, tipoDe, esRedLocal, esStreaming, instagram, mediosInstagram, videosInstagram, enlaces, miniaturaYouTube, videoDeMiniatura, ordenar, nombreArchivo, nombrePagina, slug, secciones, secuencias, cubre }
 })()
 if (typeof module !== 'undefined') module.exports = MEDIOS

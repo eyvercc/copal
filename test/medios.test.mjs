@@ -68,6 +68,11 @@ test('instagram: número de la publicación y sus MP4', () => {
   assert.deepEqual(M.mediosInstagram({ items: [{ carousel_media: [v('a'), foto] }] }), [{ tipo: 'video', url: 'https://cdn.x/a.mp4' }, { tipo: 'imagen', url: 'https://cdn.x/l.jpg' }])
 })
 
+test('videoDeMiniatura saca el vídeo de la dirección de su portada', () => {
+  for (const u of ['https://i1.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg?a=1', 'https://i.ytimg.com/vi_webp/dQw4w9WgXcQ/mq1.webp', 'https://img.youtube.com/vi/dQw4w9WgXcQ/0.jpg']) assert.equal(M.videoDeMiniatura(u), 'https://www.youtube.com/watch?v=dQw4w9WgXcQ')
+  for (const u of ['https://example.com/vi/dQw4w9WgXcQ/0.jpg', 'https://malytimg.com/vi/dQw4w9WgXcQ/0.jpg', 'https://i.ytimg.com/an/x.jpg', '']) assert.equal(M.videoDeMiniatura(u), '')
+})
+
 test('miniaturaYouTube da la portada máxima del vídeo', () => {
   assert.equal(M.miniaturaYouTube('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=1'), 'https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg')
   assert.equal(M.miniaturaYouTube('https://youtu.be/dQw4w9WgXcQ'), 'https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg')
