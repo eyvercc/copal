@@ -108,8 +108,8 @@ Copal is a Chrome extension with a **side panel**. Open it with the icon or `Alt
 </p>
 
 <p align="center">
-  <a href="marca/video/copal-en.mp4"><img src="marca/video/copal-en.webp" alt="Watch the video" width="100%"></a>
-  <br><a href="marca/video/copal-en.mp4">▶ Watch the video</a>
+  <a href="https://eyver.top/p/copal/"><img src="marca/video/copal-en.webp" alt="Watch the video" width="100%"></a>
+  <br><a href="https://eyver.top/p/copal/">▶ Watch the video</a>
 </p>
 
 ## Saved items

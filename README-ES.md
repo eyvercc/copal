@@ -108,8 +108,8 @@ Copal es una extensión de Chrome con **panel lateral**. Se abre con el icono o 
 </p>
 
 <p align="center">
-  <a href="marca/video/copal-es.mp4"><img src="marca/video/copal-es.webp" alt="Ver el vídeo" width="100%"></a>
-  <br><a href="marca/video/copal-es.mp4">▶ Ver el vídeo</a>
+  <a href="https://eyver.top/p/copal/"><img src="marca/video/copal-es.webp" alt="Ver el vídeo" width="100%"></a>
+  <br><a href="https://eyver.top/p/copal/">▶ Ver el vídeo</a>
 </p>
 
 ## Guardados

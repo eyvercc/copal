@@ -108,8 +108,8 @@ Copal 是一个带 **侧边栏** 的 Chrome 扩展。点击图标或按 `Alt+Shi
 </p>
 
 <p align="center">
-  <a href="marca/video/copal-en.mp4"><img src="marca/video/copal-en.webp" alt="观看视频" width="100%"></a>
-  <br><a href="marca/video/copal-en.mp4">▶ 观看视频（英文）</a>
+  <a href="https://eyver.top/p/copal/"><img src="marca/video/copal-en.webp" alt="观看视频" width="100%"></a>
+  <br><a href="https://eyver.top/p/copal/">▶ 观看视频（英文）</a>
 </p>
 
 ## 已保存
