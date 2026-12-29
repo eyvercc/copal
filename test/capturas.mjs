@@ -33,7 +33,7 @@ const perfil = await mkdtemp(join(tmpdir(), 'copal-cap-'))
 await cp(join(homedir(), '.config/google-chrome/NativeMessagingHosts/com.keepit.json'), join(perfil, 'NativeMessagingHosts/com.keepit.json')).catch(() => {})
 const ctx = await chromium.launchPersistentContext(perfil, {
   channel: process.env.CANAL || 'msedge', colorScheme: process.env.TEMA || 'light', headless: true, viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, locale: 'es-ES',
-  args: [`--disable-extensions-except=${RAIZ}`, `--load-extension=${RAIZ}`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
+  args: [`--disable-extensions-except=${RAIZ}/extension`, `--load-extension=${RAIZ}/extension`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
 })
 try {
   const sw = ctx.serviceWorkers()[0] || await ctx.waitForEvent('serviceworker')

@@ -9,7 +9,7 @@ import { createRequire } from 'node:module'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const { chromium } = createRequire(process.env.PLAYWRIGHT_DIR.replace(/[\\/]?$/, '/') + 'x.js')('playwright')
-const png = await readFile(join(RAIZ, 'iconos/copal-128.png'))
+const png = await readFile(join(RAIZ, 'extension/iconos/copal-128.png'))
 const PERFIL = 'https://www.tiktok.com/@ana', DIA = 86400, ahora = Math.floor(Date.now() / 1000)
 const VISTAS = [1000, 2000, 300000, 1500, 12000]
 let cuantos = 4 // el quinto se publica entre una visita y otra
@@ -22,7 +22,7 @@ const html = () => {
 const perfil = await mkdtemp(join(tmpdir(), 'copal-perfiles-'))
 const ctx = await chromium.launchPersistentContext(perfil, {
   channel: process.env.CANAL || 'msedge', headless: true, viewport: { width: 1280, height: 800 },
-  args: [`--disable-extensions-except=${RAIZ}`, `--load-extension=${RAIZ}`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
+  args: [`--disable-extensions-except=${RAIZ}/extension`, `--load-extension=${RAIZ}/extension`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
 })
 const captura = (p, n) => process.argv[2] && p.screenshot({ path: join(process.argv[2], `${n}.png`), animations: 'disabled' })
 try {

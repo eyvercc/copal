@@ -9,7 +9,7 @@ import { createRequire } from 'node:module'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const { chromium } = createRequire(process.env.PLAYWRIGHT_DIR.replace(/[\\/]?$/, '/') + 'x.js')('playwright')
-const png = await readFile(join(RAIZ, 'iconos/copal-128.png'))
+const png = await readFile(join(RAIZ, 'extension/iconos/copal-128.png'))
 const LOTE = 12, TOTAL = 96, codigo = (n) => `DhBH${String(n).padStart(3, '0')}Rq5a`
 const datosDe = (feed) => (n) => ({ code: codigo(n), like_count: 5, media_type: 2, product_type: 'clips', user: { username: 'ana' }, play_count: 1000 * (n + 1), display_uri: `https://cdn.prueba.net/${n}.png`,
   ...(feed && { taken_at: 1797000000 - n * 86400, video_dash_manifest: `<MPD mediaPresentationDuration="PT${10 + n}.4S">`, video_versions: [{ width: 1080, url: `https://cdn.prueba.net/${n}.mp4` }] }) })
@@ -37,7 +37,7 @@ const feed = `<!doctype html><title>Reels</title><div id="c" style="height:100vh
 const perfil = await mkdtemp(join(tmpdir(), 'copal-reels-'))
 const ctx = await chromium.launchPersistentContext(perfil, {
   channel: process.env.CANAL || 'msedge', headless: true, viewport: { width: 1280, height: 800 },
-  args: [`--disable-extensions-except=${RAIZ}`, `--load-extension=${RAIZ}`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
+  args: [`--disable-extensions-except=${RAIZ}/extension`, `--load-extension=${RAIZ}/extension`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
 })
 const captura = (p, n) => process.argv[2] && p.screenshot({ path: join(process.argv[2], `${n}.png`), animations: 'disabled' })
 try {

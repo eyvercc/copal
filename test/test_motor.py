@@ -1,8 +1,9 @@
-"""python motor/test_motor.py — sin internet: un servidor local con y sin descarga por partes."""
+"""python test/test_motor.py — sin internet: un servidor local con y sin descarga por partes."""
 import io
 import json
 import os
 import struct
+import sys
 import tempfile
 import threading
 import wave
@@ -10,6 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from types import SimpleNamespace
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'extension/motor'))
 import motor
 
 DATOS = os.urandom(9 * motor.TROZO // 2) * 2  # 36 MB: varios trozos y el último incompleto

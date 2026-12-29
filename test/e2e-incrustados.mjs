@@ -12,7 +12,7 @@ const { chromium } = createRequire(process.env.PLAYWRIGHT_DIR.replace(/[\\/]?$/,
 const perfil = await mkdtemp(join(tmpdir(), 'copal-incrustados-'))
 const ctx = await chromium.launchPersistentContext(perfil, {
   channel: process.env.CANAL || 'msedge', headless: true, viewport: { width: 1280, height: 720 },
-  args: [`--disable-extensions-except=${RAIZ}`, `--load-extension=${RAIZ}`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
+  args: [`--disable-extensions-except=${RAIZ}/extension`, `--load-extension=${RAIZ}/extension`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
 })
 try {
   const clip = await readFile(join(RAIZ, 'test', 'clip.mp4'))

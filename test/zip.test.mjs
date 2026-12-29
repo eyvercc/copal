@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
-const Z = createRequire(import.meta.url)('../zip.js')
+const Z = createRequire(import.meta.url)('../extension/zip.js')
 const enc = (s) => new TextEncoder().encode(s)
 
 test('crc32 estándar y por trozos', () => {

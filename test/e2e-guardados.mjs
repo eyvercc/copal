@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const { chromium } = createRequire(process.env.PLAYWRIGHT_DIR.replace(/[\\/]?$/, '/') + 'x.js')('playwright')
-const png = await readFile(join(RAIZ, 'iconos', 'copal-128.png'))
+const png = await readFile(join(RAIZ, 'extension/iconos', 'copal-128.png'))
 const TOTAL = 64, WEB = 'https://galeria.prueba.net', VIDEO = 'https://www.youtube.com/watch?v=arj7oStGLkU'
 // La misma galería en el documento o dentro de una caja con su propio scroll.
 const galeria = (caja) => `<!doctype html><title>Galería</title><style>body{margin:0}#s{${caja ? 'height:100vh;overflow-y:auto' : ''}}#c{position:relative}a{position:absolute}img{width:280px;height:240px;display:block}</style><div id="s"><div id="c"></div></div><script>
@@ -29,7 +29,7 @@ const galeria = (caja) => `<!doctype html><title>Galería</title><style>body{mar
 const perfil = await mkdtemp(join(tmpdir(), 'copal-guardados-'))
 const ctx = await chromium.launchPersistentContext(perfil, {
   channel: process.env.CANAL || 'msedge', headless: true, acceptDownloads: true, viewport: { width: 1280, height: 720 },
-  args: [`--disable-extensions-except=${RAIZ}`, `--load-extension=${RAIZ}`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
+  args: [`--disable-extensions-except=${RAIZ}/extension`, `--load-extension=${RAIZ}/extension`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
 })
 try {
   const blog = `<title>Blog</title>${[1, 2, 3].map((n) => `<p><img width="300" height="200" src="https://fotos.prueba.net/b-${n}.png"></p>`).join('')}<p>90 likes <a href="${VIDEO}"><img width="300" height="200" src="https://fotos.prueba.net/b-4.png"></a></p>`

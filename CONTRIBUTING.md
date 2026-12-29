@@ -18,7 +18,7 @@ The video engine was tested on Linux. Reports from **Windows and macOS** are esp
 
 ## Building and checking
 
-There is no build step: load the folder with **Load unpacked** and press reload in `chrome://extensions` after each change. The unit tests need Node.js and nothing else. They have to pass:
+There is no build step: load the `extension` folder with **Load unpacked** and press reload in `chrome://extensions` after each change. The unit tests need Node.js and nothing else. They have to pass:
 
 ```sh
 node --test test/
@@ -27,7 +27,7 @@ node --test test/
 If you touched the engine, run its test with the Python that its installer sets up. On Linux:
 
 ```sh
-~/.local/share/copal/venv/bin/python motor/test_motor.py
+~/.local/share/copal/venv/bin/python test/test_motor.py
 ```
 
 If you changed the panel or the downloads, run the end-to-end test too. It loads the real extension in Chromium and needs [Playwright](https://playwright.dev/):

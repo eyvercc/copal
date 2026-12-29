@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
-const M = createRequire(import.meta.url)('../medios.js')
+const M = createRequire(import.meta.url)('../extension/medios.js')
 
 test('mejorSrcset elige la más grande por ancho o densidad', () => {
   assert.equal(M.mejorSrcset('a.jpg 320w, b.jpg 1080w, c.jpg 640w'), 'b.jpg')

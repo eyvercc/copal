@@ -8,7 +8,7 @@ The store takes it from `description` in `manifest.json`; it cannot be typed in 
 
 ## Images
 
-Icon: `iconos/copal-128.png` · Screenshots: `tienda/capturas/` (1280×800) · Small promo tile: `tienda/promo-440x280.png` (both from `docs/fuente/generar.mjs`).
+Icon: `extension/iconos/copal-128.png` · Screenshots: `tienda/capturas/` (1280×800) · Small promo tile: `tienda/promo-440x280.png` (both from `docs/fuente/generar.mjs`).
 
 ## Global promo video
 
@@ -90,6 +90,6 @@ No account needed. Open https://en.wikipedia.org/wiki/Indian_peafowl, click the 
 
 ## After approval
 
-The item is https://chromewebstore.google.com/detail/liapkhpdilkdphjfdbbnbnlbhcndjicp; `motor/instalar.py` already admits its ID.
+The item is https://chromewebstore.google.com/detail/liapkhpdilkdphjfdbbnbnlbhcndjicp; `extension/motor/instalar.py` already admits its ID.
 
 `docs/chrome-web-store/` redirects to the item.

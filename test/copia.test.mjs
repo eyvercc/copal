@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
-const pedir = createRequire(import.meta.url), C = pedir('../copia.js'), M = pedir('../medios.js'), Z = pedir('../zip.js'), CIFRAS = pedir('../cifras.js')
+const pedir = createRequire(import.meta.url), C = pedir('../extension/copia.js'), M = pedir('../extension/medios.js'), Z = pedir('../extension/zip.js'), CIFRAS = pedir('../extension/cifras.js')
 const K = (n) => `recurso-00000000-0000-4000-8000-00000000000${n}`
 const datos = {
   carpetas: ['General', 'Ideas'], bajados: ['a'], activa: 'Ideas', iconos: {},

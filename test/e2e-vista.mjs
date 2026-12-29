@@ -10,7 +10,7 @@ import assert from 'node:assert/strict'
 
 const { chromium } = createRequire(process.env.PLAYWRIGHT_DIR.replace(/[\\/]?$/, '/') + 'x.js')('playwright')
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
-const [clip, png] = await Promise.all([readFile(join(RAIZ, 'test', 'clip.mp4')), readFile(join(RAIZ, 'iconos', 'copal-128.png'))])
+const [clip, png] = await Promise.all([readFile(join(RAIZ, 'test', 'clip.mp4')), readFile(join(RAIZ, 'extension/iconos', 'copal-128.png'))])
 const web = createServer((q, r) => {
   const tipo = q.url.endsWith('.mp4') ? 'video/mp4' : q.url.endsWith('.png') ? 'image/png' : 'text/html'
   if (q.url === '/rota.mp4') { r.statusCode = 403; return r.end() }
@@ -23,7 +23,7 @@ const base = `http://localhost:${web.address().port}`
 const perfil = await mkdtemp(join(tmpdir(), 'copal-vista-'))
 const ctx = await chromium.launchPersistentContext(perfil, {
   channel: process.env.CANAL || 'msedge', headless: true, viewport: { width: 1280, height: 720 },
-  args: [`--disable-extensions-except=${RAIZ}`, `--load-extension=${RAIZ}`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
+  args: [`--disable-extensions-except=${RAIZ}/extension`, `--load-extension=${RAIZ}/extension`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
 })
 try {
   const sw = ctx.serviceWorkers()[0] || await ctx.waitForEvent('serviceworker')

@@ -10,7 +10,7 @@ import { paraTienda } from '../tienda.mjs'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const { chromium } = createRequire(process.env.PLAYWRIGHT_DIR.replace(/[\\/]?$/, '/') + 'x.js')('playwright')
-const ZIP = createRequire(import.meta.url)('../zip.js'), png = await readFile(join(RAIZ, 'iconos/copal-128.png')), clip = await readFile(join(RAIZ, 'test/clip.mp4'))
+const ZIP = createRequire(import.meta.url)('../extension/zip.js'), png = await readFile(join(RAIZ, 'extension/iconos/copal-128.png')), clip = await readFile(join(RAIZ, 'test/clip.mp4'))
 const WEB = 'https://www.caja.prueba.net', YT = 'https://i.ytimg.com/vi/abc/hq720.jpg'
 const portada = `<!doctype html><title>Caja</title><style>body{margin:0}section{height:1500px}header{position:fixed;top:0;left:0;right:0;height:50px;background:#00f;z-index:9}
   #bloque{position:absolute;top:calc(50vh - 100px);left:calc(50vw - 150px);width:300px;height:200px;overflow:auto;background:#fff}</style>
@@ -22,9 +22,9 @@ const portada = `<!doctype html><title>Caja</title><style>body{margin:0}section{
 const GRANDES = 6, TROZO = 262144, TROZOS = 480 // 120 MB cada uno
 const crcDe = (f) => { const t = new Uint8Array(TROZO); let crc = 0; for (let k = 0; k < TROZOS; k++) { t.set([f, k >> 8, k & 255]); crc = ZIP.crc32(crc, t) } return crc }
 const temporal = await mkdtemp(join(tmpdir(), 'copal-revision-')), ext = join(temporal, 'ext')
-for (const f of await readdir(RAIZ)) if (/\.(js|css|html|json)$/.test(f)) await cp(join(RAIZ, f), join(ext, f))
-for (const d of ['fonts', 'iconos']) await cp(join(RAIZ, d), join(ext, d), { recursive: true })
-for (const f of ['manifest.json', 'medios.js', 'panel.html']) await writeFile(join(ext, f), paraTienda(f, await readFile(join(RAIZ, f))))
+for (const f of await readdir(join(RAIZ, 'extension'))) if (/\.(js|css|html|json)$/.test(f)) await cp(join(RAIZ, 'extension', f), join(ext, f))
+for (const d of ['fonts', 'iconos']) await cp(join(RAIZ, 'extension', d), join(ext, d), { recursive: true })
+for (const f of ['manifest.json', 'medios.js', 'panel.html']) await writeFile(join(ext, f), paraTienda(f, await readFile(join(RAIZ, 'extension', f))))
 
 let pasados = 0
 const fallos = [], caso = async (nombre, f) => { if (!nombre.includes(process.env.CASO || '')) return; pasados++; try { await f(); console.log('bien ·', nombre) } catch (e) { fallos.push(nombre); console.log('MAL ·', nombre, '·', e.message.split('\n').slice(0, 6).join(' ')) } }

@@ -143,7 +143,7 @@ En YouTube, el botón de voz ofrece las pistas del creador, automáticas y las t
 
 1. Descarga [**copal.zip**](https://github.com/eyvercc/copal/releases/latest/download/copal.zip), siempre la última versión, y descomprímelo en una carpeta que vayas a conservar (o clona este repositorio).
 2. Abre `chrome://extensions` y activa **Modo de desarrollador**.
-3. **Cargar descomprimida** → elige la carpeta descomprimida.
+3. **Cargar descomprimida** → elige la carpeta descomprimida (`extension/` si clonaste).
 4. Se abre sola una pestaña con el instalador del motor ya descargado. Ejecútalo una vez: en Linux y macOS, pega la orden que te enseña; en Windows, doble clic. Tarda cerca de un minuto y la extensión sigue sola al terminar.
 5. Pulsa el icono de Copal o `Alt+Shift+A` para abrir el panel.
 
@@ -183,7 +183,7 @@ Para actualizar, cambia los archivos de la carpeta por los del ZIP nuevo y pulsa
 
 ## Compilar desde el código
 
-Copal no se compila: clona el repositorio y carga su carpeta con **Cargar descomprimida**.
+Copal no se compila: clona el repositorio y carga su carpeta `extension` con **Cargar descomprimida**.
 
 ```sh
 git clone https://github.com/eyvercc/copal.git
@@ -204,7 +204,7 @@ No hay claves ni cuentas en este repositorio: la extensión no usa servidor prop
 <details>
 <summary><b>Pruebas</b></summary>
 
-Pruebas de las funciones puras: `node --test test/`. Motor: `python motor/test_motor.py`. De punta a punta, con la extensión real en Chromium y descargas reales: `PLAYWRIGHT_DIR=<carpeta con playwright> node test/e2e.mjs` y `node test/e2e-lote.mjs`. En diez webs reales: `PLAYWRIGHT_DIR=<carpeta con playwright> node test/sitios.mjs`. Capturas: `PLAYWRIGHT_DIR=<carpeta con playwright> node test/capturas.mjs`. Las imágenes del README se regeneran con `node docs/fuente/generar.mjs`.
+Pruebas de las funciones puras: `node --test test/`. Motor: `python test/test_motor.py`. De punta a punta, con la extensión real en Chromium y descargas reales: `PLAYWRIGHT_DIR=<carpeta con playwright> node test/e2e.mjs` y `node test/e2e-lote.mjs`. En diez webs reales: `PLAYWRIGHT_DIR=<carpeta con playwright> node test/sitios.mjs`. Capturas: `PLAYWRIGHT_DIR=<carpeta con playwright> node test/capturas.mjs`. Las imágenes del README se regeneran con `node docs/fuente/generar.mjs`.
 
 </details>
 
@@ -235,19 +235,19 @@ Pruebas de las funciones puras: `node --test test/`. Motor: `python motor/test_m
 
 | Archivo | Qué hace |
 | --- | --- |
-| `manifest.json` | Manifest V3: panel lateral, atajo `Alt+Shift+A` y permisos |
-| `background.js` | hace que el icono abra el panel lateral y anota las listas de vídeo de cada pestaña |
-| `motor/` | el motor de vídeo (`motor.py`), su instalador y su prueba |
-| `instalar.html/css/js`, `instalador.js`, `motor-listo.js` | la página que activa los vídeos, el instalador que genera y la comprobación de que el motor responde |
-| `tokens.css` | colores, letra y sombras de todas las páginas |
-| `panel.html/css/js` | el panel: filtros, miniaturas, selección, descargas y llamadas al motor |
-| `medios.js` | funciones puras: plataformas, mejor `srcset`, tipo, streaming, red interna, orden y nombres de archivo |
-| `cosecha.js` | vive en cada página: recuerda lo que se carga al bajar y lee las cifras de cada tarjeta |
-| `interceptor.js`, `cifras.js` | en seis redes, leen vistas, likes, fechas y archivos originales de las respuestas que la web ya recibió |
-| `zip.js` | junta varias descargas en un solo ZIP, sin librerías |
-| `recolector.js` | se inyecta en la página: localiza lo abierto y reúne todos los medios |
-| `fonts/` | Instrument Sans, con su licencia |
-| `iconos/` | `copal.svg` y los iconos PNG |
+| `extension/manifest.json` | Manifest V3: panel lateral, atajo `Alt+Shift+A` y permisos |
+| `extension/background.js` | hace que el icono abra el panel lateral y anota las listas de vídeo de cada pestaña |
+| `extension/motor/` | el motor de vídeo (`motor.py`) y su instalador |
+| `extension/instalar.html/css/js`, `extension/instalador.js`, `extension/motor-listo.js` | la página que activa los vídeos, el instalador que genera y la comprobación de que el motor responde |
+| `extension/tokens.css` | colores, letra y sombras de todas las páginas |
+| `extension/panel.html/css/js` | el panel: filtros, miniaturas, selección, descargas y llamadas al motor |
+| `extension/medios.js` | funciones puras: plataformas, mejor `srcset`, tipo, streaming, red interna, orden y nombres de archivo |
+| `extension/cosecha.js` | vive en cada página: recuerda lo que se carga al bajar y lee las cifras de cada tarjeta |
+| `extension/interceptor.js`, `extension/cifras.js` | en seis redes, leen vistas, likes, fechas y archivos originales de las respuestas que la web ya recibió |
+| `extension/zip.js` | junta varias descargas en un solo ZIP, sin librerías |
+| `extension/recolector.js` | se inyecta en la página: localiza lo abierto y reúne todos los medios |
+| `extension/fonts/` | Instrument Sans, con su licencia |
+| `extension/iconos/` | `copal.svg` y los iconos PNG |
 | `marca/` | logo, tokens, guía de marca y vídeo |
 | `test/` | pruebas unitarias, de punta a punta, en webs reales y capturas |
 | `docs/` | la [web](https://eyver.top/p/copal/), las imágenes del README (`docs/imagenes/`) y lo que las genera (`docs/fuente/`) |
@@ -265,7 +265,7 @@ El símbolo es una **C** abierta que guarda algo dentro. El copal es una resina 
 - **Archivos**: [logo y símbolo](./marca/logo) (SVG y PNG, en claro, oscuro y una tinta), [tokens](./marca/tokens) (CSS y DTCG), [guía de marca en PDF](./marca/manual/copal-guia.pdf) y [anuncios](./docs/imagenes/anuncios) en tres tamaños.
 - **Color**: **resina** `#F5B21A` para el botón principal y lo elegido, siempre con tinta encima. Como texto se oscurece a `#855400`. Tinta `#0E1110`, gris `#5B6461`, línea `#E3E7E5`, bruma `#F3F5F4` y blanco.
 - **Modo oscuro**: el panel sigue al navegador: fondo `#0E1110`, superficies `#151918` y `#1E2322`, texto `#F1F4F3`.
-- **Tipografía**: Instrument Sans. Titulares en 600 y muy juntos; el logotipo va en minúsculas. Incluida en [`fonts/`](fonts/).
+- **Tipografía**: Instrument Sans. Titulares en 600 y muy juntos; el logotipo va en minúsculas. Incluida en [`fonts/`](extension/fonts/).
 
 ## Notas
 
@@ -291,7 +291,7 @@ Copal tiene licencia [MIT](LICENSE).
 ## Agradecimientos
 
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) y [ffmpeg](https://ffmpeg.org/) para el vídeo. Los descarga el instalador; no están en este repositorio.
-- Instrument Sans es una fuente abierta ([SIL OFL](fonts/OFL-instrument-sans.txt)).
+- Instrument Sans es una fuente abierta ([SIL OFL](extension/fonts/OFL-instrument-sans.txt)).
 - La barra de vidrio de la web usa `svgGlass` de Liquid Glass ([MIT](docs/licencias/liquid-glass-MIT.txt)).
 - Las capturas son reales, de páginas públicas: Wikipedia (foto de un pavo real de Wilfredo Rodríguez, CC0), el canal de Blender en YouTube y fotos de Islandia de [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Commons:Featured_pictures/Places/Natural/Iceland), de Chmee2 (CC BY 3.0), Ira Goldstein (CC BY-SA 3.0), Jakub Hałun (CC BY 4.0), Martin Falbisoner (CC BY-SA 4.0), Roger McLassus (CC BY-SA 3.0), ThibautRe (CC BY-SA 4.0), Bar Harel (CC BY-SA 4.0), Villy Fink Isaksen (CC BY-SA 4.0). Las demás fotos de la web y del vídeo son de dominio público o CC0.
 - Música del vídeo: [Magnitude](https://freemusicarchive.org/music/beat-mekanik/single/magnitude-1/), de Beat Mekanik ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), editada y mezclada. La voz está generada con IA.

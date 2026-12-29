@@ -19,7 +19,7 @@ const T = {
     pal: ['Resin', 'Ink', 'Deep amber', 'Grey', 'Line', 'Mist', 'White'] },
 }
 const COLORES = [[RESINA, TINTA, 3], [TINTA, '#F4F6F5', 2], ['#855400', '#FFF', 1], [GRIS, '#FFF', 1], ['#E3E7E5', TINTA, 1], [BRUMA, TINTA, 1], ['#FFFFFF', TINTA, 1]]
-const CSS = `@font-face{font-family:"Instrument Sans";src:url(../../fonts/instrument-sans.woff2);font-weight:400 700}
+const CSS = `@font-face{font-family:"Instrument Sans";src:url(../../extension/fonts/instrument-sans.woff2);font-weight:400 700}
 *{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden}
 body{position:relative;background:#fff;color:${TINTA};font:400 32px/1.4 "Instrument Sans",sans-serif;word-spacing:.05em;-webkit-font-smoothing:antialiased}
 h1,h2{font-weight:600;letter-spacing:-.05em;line-height:1}

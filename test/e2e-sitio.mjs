@@ -9,7 +9,7 @@ import { createRequire } from 'node:module'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..'), requerir = createRequire(import.meta.url)
 const { chromium } = createRequire(process.env.PLAYWRIGHT_DIR.replace(/[\\/]?$/, '/') + 'x.js')('playwright')
-const ZIP = requerir('../zip.js'), png = await readFile(join(RAIZ, 'iconos/copal-128.png')), clip = await readFile(join(RAIZ, 'test/clip.mp4'))
+const ZIP = requerir('../extension/zip.js'), png = await readFile(join(RAIZ, 'extension/iconos/copal-128.png')), clip = await readFile(join(RAIZ, 'test/clip.mp4'))
 const WEB = 'https://www.marca.prueba.net'
 const portada = `<!doctype html><title>Marca</title><style>body{margin:0}section{height:900px}header{position:fixed;top:0;left:0;right:0;height:50px;background:#00f;z-index:9}
   #uno{background:#f00}#dos{height:4000px;background:#0f0}.escenario{position:sticky;top:0;height:100vh;background:#ff0}#tres{background:#0ff url(/img/fondo.png) no-repeat}@font-face{font-family:F;src:url(/letra.woff2)}h9{position:absolute;font-family:F}</style><h9>.</h9>
@@ -25,7 +25,7 @@ const otra = (t) => `<!doctype html><title>${t}</title><style>body{margin:0}</st
 const perfil = await mkdtemp(join(tmpdir(), 'copal-sitio-'))
 const ctx = await chromium.launchPersistentContext(perfil, {
   channel: process.env.CANAL || 'msedge', headless: true, viewport: null,
-  args: [`--disable-extensions-except=${RAIZ}`, `--load-extension=${RAIZ}`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
+  args: [`--disable-extensions-except=${RAIZ}/extension`, `--load-extension=${RAIZ}/extension`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
 })
 try {
   await ctx.route(`${WEB}/**`, (r) => {

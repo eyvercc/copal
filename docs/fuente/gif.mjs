@@ -12,7 +12,7 @@ const { chromium } = createRequire(process.env.PLAYWRIGHT_DIR.replace(/[\\/]?$/,
 const tmp = await mkdtemp(join(tmpdir(), 'copal-gif-'))
 const ctx = await chromium.launchPersistentContext(join(tmp, 'perfil'), {
   channel: process.env.CANAL || 'msedge', headless: true, viewport: { width: 400, height: 720 }, deviceScaleFactor: 1.5, locale: 'es-ES', colorScheme: 'light',
-  args: [`--disable-extensions-except=${RAIZ}`, `--load-extension=${RAIZ}`],
+  args: [`--disable-extensions-except=${RAIZ}/extension`, `--load-extension=${RAIZ}/extension`],
 })
 try {
   const sw = ctx.serviceWorkers()[0] || await ctx.waitForEvent('serviceworker'), ID = new URL(sw.url()).host

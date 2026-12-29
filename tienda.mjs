@@ -5,11 +5,11 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
 
-const RAIZ = dirname(fileURLToPath(import.meta.url)), ZIP = createRequire(import.meta.url)('./zip.js')
-const SUELTOS = readdirSync(RAIZ).filter((f) => /\.(js|css|html|json)$/.test(f))
+const RAIZ = dirname(fileURLToPath(import.meta.url)), EXT = join(RAIZ, 'extension'), ZIP = createRequire(import.meta.url)('./extension/zip.js')
+const SUELTOS = readdirSync(EXT).filter((f) => /\.(js|css|html|json)$/.test(f))
 // La tienda no admite programas: la instalación del motor va solo en la edición completa.
 const INSTALACION = ['instalador.js', 'instalar.css', 'instalar.html', 'instalar.js']
-const de = (carpeta) => readdirSync(join(RAIZ, carpeta), { withFileTypes: true }).filter((f) => f.isFile()).map((f) => `${carpeta}/${f.name}`)
+const de = (carpeta) => readdirSync(join(EXT, carpeta), { withFileTypes: true }).filter((f) => f.isFile()).map((f) => `${carpeta}/${f.name}`)
 const comunes = [...SUELTOS.filter((f) => !INSTALACION.includes(f)), ...de('fonts'), ...de('iconos')]
 
 /** Lo que cambia en la edición de la tienda. */
@@ -30,7 +30,7 @@ export function paraTienda(nombre, datos) {
 }
 
 export async function empaquetar(nombres, cambiar = (_, d) => d) {
-  const archivos = nombres.map((nombre) => { const datos = Buffer.from(cambiar(nombre, readFileSync(join(RAIZ, nombre)))); return { nombre, crc: ZIP.crc32(0, datos), datos: new Blob([datos]) } })
+  const archivos = nombres.map((nombre) => { const datos = Buffer.from(cambiar(nombre, readFileSync(join(EXT, nombre)))); return { nombre, crc: ZIP.crc32(0, datos), datos: new Blob([datos]) } })
   return Buffer.from(await ZIP.crear(archivos).arrayBuffer())
 }
 

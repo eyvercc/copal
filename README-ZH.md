@@ -143,7 +143,7 @@ Copal 是一个带 **侧边栏** 的 Chrome 扩展。点击图标或按 `Alt+Shi
 
 1. 下载 [**copal.zip**](https://github.com/eyvercc/copal/releases/latest/download/copal.zip)（始终为最新版本） 并解压到一个会长期保留的文件夹（或克隆本仓库）。
 2. 打开 `chrome://extensions` 并开启 **开发者模式**。
-3. **加载已解压的扩展程序** → 选择解压后的文件夹。
+3. **加载已解压的扩展程序** → 选择解压后的文件夹（若为克隆，则选 `extension/`）。
 4. 会自动打开一个标签页，引擎安装程序已下载好。运行一次即可：在 Linux 和 macOS 上粘贴页面显示的命令，在 Windows 上双击。大约需要一分钟，完成后扩展会自动继续。
 5. 点击 Copal 图标或按 `Alt+Shift+A` 打开面板。
 
@@ -185,7 +185,7 @@ Copal 是一个带 **侧边栏** 的 Chrome 扩展。点击图标或按 `Alt+Shi
 
 ## 从源码构建
 
-Copal 无需构建：克隆仓库，用**加载已解压的扩展程序**选择其文件夹即可。
+Copal 无需构建：克隆仓库，用**加载已解压的扩展程序**选择其 `extension` 文件夹即可。
 
 ```sh
 git clone https://github.com/eyvercc/copal.git
@@ -206,7 +206,7 @@ node --test test/
 <details>
 <summary><b>测试</b></summary>
 
-纯函数测试：`node --test test/`。引擎：`python motor/test_motor.py`。端到端（在 Chromium 中加载真实扩展并进行真实下载）：`PLAYWRIGHT_DIR=<含 playwright 的文件夹> node test/e2e.mjs` 和 `node test/e2e-lote.mjs`。在十个真实网站上测试：`PLAYWRIGHT_DIR=<含 playwright 的文件夹> node test/sitios.mjs`。截图：`PLAYWRIGHT_DIR=<含 playwright 的文件夹> node test/capturas.mjs`。README 图片用 `node docs/fuente/generar.mjs` 重新生成。
+纯函数测试：`node --test test/`。引擎：`python test/test_motor.py`。端到端（在 Chromium 中加载真实扩展并进行真实下载）：`PLAYWRIGHT_DIR=<含 playwright 的文件夹> node test/e2e.mjs` 和 `node test/e2e-lote.mjs`。在十个真实网站上测试：`PLAYWRIGHT_DIR=<含 playwright 的文件夹> node test/sitios.mjs`。截图：`PLAYWRIGHT_DIR=<含 playwright 的文件夹> node test/capturas.mjs`。README 图片用 `node docs/fuente/generar.mjs` 重新生成。
 
 </details>
 
@@ -237,19 +237,19 @@ node --test test/
 
 | 文件 | 作用 |
 | --- | --- |
-| `manifest.json` | Manifest V3：侧边栏、`Alt+Shift+A` 快捷键和权限 |
-| `background.js` | 让图标打开侧边栏，并记录每个标签页的视频列表 |
-| `motor/` | 视频引擎（`motor.py`）、安装程序和测试 |
-| `instalar.html/css/js`、`instalador.js`、`motor-listo.js` | 启用视频的页面、它生成的安装程序，以及检查引擎是否响应 |
-| `tokens.css` | 所有页面的颜色、字体和阴影 |
-| `panel.html/css/js` | 面板：筛选、缩略图、选择、下载以及对引擎的调用 |
-| `medios.js` | 纯函数：平台、最佳 `srcset`、类型、流媒体、内网、排序和文件名 |
-| `cosecha.js` | 常驻每个页面：记住滚动时加载的内容，并读取每张卡片的数据 |
-| `interceptor.js`、`cifras.js` | 在六个社交网络上，从网站已收到的响应中读取播放量、点赞、日期和原始文件 |
-| `zip.js` | 将多个下载合并为一个 ZIP，不依赖任何库 |
-| `recolector.js` | 注入页面：定位已打开的媒体并收集所有项目 |
-| `fonts/` | Instrument Sans 及其许可 |
-| `iconos/` | `copal.svg` 和 PNG 图标 |
+| `extension/manifest.json` | Manifest V3：侧边栏、`Alt+Shift+A` 快捷键和权限 |
+| `extension/background.js` | 让图标打开侧边栏，并记录每个标签页的视频列表 |
+| `extension/motor/` | 视频引擎（`motor.py`）和安装程序 |
+| `extension/instalar.html/css/js`、`extension/instalador.js`、`extension/motor-listo.js` | 启用视频的页面、它生成的安装程序，以及检查引擎是否响应 |
+| `extension/tokens.css` | 所有页面的颜色、字体和阴影 |
+| `extension/panel.html/css/js` | 面板：筛选、缩略图、选择、下载以及对引擎的调用 |
+| `extension/medios.js` | 纯函数：平台、最佳 `srcset`、类型、流媒体、内网、排序和文件名 |
+| `extension/cosecha.js` | 常驻每个页面：记住滚动时加载的内容，并读取每张卡片的数据 |
+| `extension/interceptor.js`、`extension/cifras.js` | 在六个社交网络上，从网站已收到的响应中读取播放量、点赞、日期和原始文件 |
+| `extension/zip.js` | 将多个下载合并为一个 ZIP，不依赖任何库 |
+| `extension/recolector.js` | 注入页面：定位已打开的媒体并收集所有项目 |
+| `extension/fonts/` | Instrument Sans 及其许可 |
+| `extension/iconos/` | `copal.svg` 和 PNG 图标 |
 | `marca/` | 标志、设计变量、品牌指南和视频 |
 | `test/` | 单元测试、端到端测试、真实网站测试和截图脚本 |
 | `docs/` | [网站](https://eyver.top/p/copal/)、README 图片（`docs/imagenes/`）及其生成源（`docs/fuente/`） |
@@ -267,7 +267,7 @@ node --test test/
 - **文件**：[标志与图形](./marca/logo)（SVG 和 PNG，浅色、深色与单色）、[设计变量](./marca/tokens)（CSS 和 DTCG）、[品牌指南（PDF，西班牙文）](./marca/manual/copal-guia.pdf)和三种尺寸的[广告图](./docs/imagenes/anuncios)。
 - **颜色**：**树脂** `#F5B21A` 用于主按钮和选中内容，上面始终配墨色文字。作为文字时加深为 `#855400`。墨 `#0E1110`，灰 `#5B6461`，线 `#E3E7E5`，雾 `#F3F5F4`，以及白色。
 - **深色模式**：面板跟随浏览器：背景 `#0E1110`，表面 `#151918` 和 `#1E2322`，文字 `#F1F4F3`。
-- **字体**：Instrument Sans。标题用 600 字重、字距紧凑；标志文字为小写。随扩展附带，见 [`fonts/`](fonts/)。
+- **字体**：Instrument Sans。标题用 600 字重、字距紧凑；标志文字为小写。随扩展附带，见 [`fonts/`](extension/fonts/)。
 
 ## 说明
 
@@ -293,7 +293,7 @@ Copal 采用 [MIT](LICENSE) 许可证。
 ## 致谢
 
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) 和 [ffmpeg](https://ffmpeg.org/) 用于视频，由安装程序下载，不包含在本仓库中。
-- Instrument Sans 是开源字体（[SIL OFL](fonts/OFL-instrument-sans.txt)）。
+- Instrument Sans 是开源字体（[SIL OFL](extension/fonts/OFL-instrument-sans.txt)）。
 - 网站的玻璃导航栏使用 Liquid Glass 的 `svgGlass`（[MIT](docs/licencias/liquid-glass-MIT.txt)）。
 - 截图均为公开页面的真实截图：Wikipedia（Wilfredo Rodríguez 拍摄的孔雀照片，CC0）、YouTube 上的 Blender 频道，以及 [commons.wikimedia.org](https://commons.wikimedia.org/wiki/Commons:Featured_pictures/Places/Natural/Iceland) 的冰岛照片，作者：Chmee2 (CC BY 3.0), Ira Goldstein (CC BY-SA 3.0), Jakub Hałun (CC BY 4.0), Martin Falbisoner (CC BY-SA 4.0), Roger McLassus (CC BY-SA 3.0), ThibautRe (CC BY-SA 4.0), Bar Harel (CC BY-SA 4.0), Villy Fink Isaksen (CC BY-SA 4.0)。网站和视频中的其他照片属于公有领域或采用 CC0。
 - 视频配乐：Beat Mekanik 的 [Magnitude](https://freemusicarchive.org/music/beat-mekanik/single/magnitude-1/)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），经剪辑和混音。旁白为 AI 生成的语音。

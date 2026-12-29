@@ -12,12 +12,12 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const { chromium } = createRequire(process.env.PLAYWRIGHT_DIR.replace(/[\\/]?$/, '/') + 'x.js')('playwright')
 const IG = 'https://www.instagram.com'
 const html = await readFile(join(RAIZ, 'test', 'instagram.html'))
-const png = await readFile(join(RAIZ, 'iconos', 'copal-128.png'))
+const png = await readFile(join(RAIZ, 'extension/iconos', 'copal-128.png'))
 
 const perfil = await mkdtemp(join(tmpdir(), 'copal-e2e-'))
 const ctx = await chromium.launchPersistentContext(perfil, {
   channel: process.env.CANAL || 'msedge', headless: true, acceptDownloads: true, viewport: { width: 1280, height: 720 },
-  args: [`--disable-extensions-except=${RAIZ}`, `--load-extension=${RAIZ}`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
+  args: [`--disable-extensions-except=${RAIZ}/extension`, `--load-extension=${RAIZ}/extension`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
 })
 try {
   // instagram.com simulado: la página de prueba y una imagen real para cada /img/ (las descargas terminan de verdad).

@@ -10,11 +10,11 @@ import assert from 'node:assert/strict'
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const { chromium } = createRequire(process.env.PLAYWRIGHT_DIR.replace(/[\\/]?$/, '/') + 'x.js')('playwright')
 const IG = 'https://www.instagram.com'
-const png = await readFile(join(RAIZ, 'iconos', 'copal-128.png'))
+const png = await readFile(join(RAIZ, 'extension/iconos', 'copal-128.png'))
 const perfil = await mkdtemp(join(tmpdir(), 'copal-iconos-'))
 const ctx = await chromium.launchPersistentContext(perfil, {
   channel: process.env.CANAL || 'msedge', headless: true, viewport: { width: 1000, height: 700 },
-  args: [`--disable-extensions-except=${RAIZ}`, `--load-extension=${RAIZ}`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
+  args: [`--disable-extensions-except=${RAIZ}/extension`, `--load-extension=${RAIZ}/extension`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
 })
 try {
   await ctx.route(/instagram\.com|example\.(com|xxx)/, (r) => r.request().url().includes('/img/') ? r.fulfill({ contentType: 'image/png', body: png })

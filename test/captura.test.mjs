@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
-const C = createRequire(import.meta.url)('../captura.js')
+const C = createRequire(import.meta.url)('../extension/captura.js')
 
 test('paradas: cubren la página entera, en orden, y reparten doce por escena', () => {
   assert.deepEqual(C.paradas(500, 800).map((p) => p.y), [0], 'una página corta, una foto')

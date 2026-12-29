@@ -9,7 +9,7 @@ import { createRequire } from 'node:module'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const { chromium } = createRequire(process.env.PLAYWRIGHT_DIR.replace(/[\\/]?$/, '/') + 'x.js')('playwright')
-const png = await readFile(join(RAIZ, 'iconos/copal-128.png'))
+const png = await readFile(join(RAIZ, 'extension/iconos/copal-128.png'))
 const PERFIL = 'https://www.tiktok.com/@ana', ids = [1, 2, 3].map((n) => `730000000000000000${n}`)
 const videos = ids.map((id, n) => ({ id, createTime: 1766000000 + n * 86400, author: { uniqueId: 'ana' }, stats: { playCount: [1500, 2400000, 90000][n], diggCount: 10 * (n + 1), commentCount: n } }))
 const html = `<title>ana</title><script type="application/json">${JSON.stringify({ videos })}</script>
@@ -19,7 +19,7 @@ const abrir = async () => {
   const perfil = await mkdtemp(join(tmpdir(), 'copal-copia-'))
   const ctx = await chromium.launchPersistentContext(perfil, {
     channel: process.env.CANAL || 'msedge', headless: true, acceptDownloads: true, viewport: { width: 1280, height: 800 },
-    args: [`--disable-extensions-except=${RAIZ}`, `--load-extension=${RAIZ}`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
+    args: [`--disable-extensions-except=${RAIZ}/extension`, `--load-extension=${RAIZ}/extension`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
   })
   await ctx.route('https://www.tiktok.com/**', (r) => r.fulfill({ contentType: 'text/html', body: html }))
   await ctx.route('https://fotos.prueba.net/**', (r) => r.fulfill({ contentType: 'image/png', body: png }))

@@ -4,14 +4,14 @@ import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import I from '../instalador.js'
+import I from '../extension/instalador.js'
 
 const b64 = (t) => Buffer.from(t).toString('base64')
 
 test('el instalador de Linux saca el motor idéntico y lo ejecuta', { skip: process.platform === 'win32' }, () => {
   const casa = mkdtempSync(join(tmpdir(), "copal l'ana "))
   try {
-    const motor = readFileSync(new URL('../motor/motor.py', import.meta.url), 'utf8')
+    const motor = readFileSync(new URL('../extension/motor/motor.py', import.meta.url), 'utf8')
     const { nombre, texto } = I.crear('linux', { 'motor.py': b64(motor), 'instalar.py': b64('print("instalado")') })
     const ruta = join(casa, nombre)
     writeFileSync(ruta, texto)
@@ -25,7 +25,7 @@ test('el registro llega a cada navegador presente y sobrevive a mover la carpeta
   const casa = mkdtempSync(join(tmpdir(), 'copal-registro-'))
   try {
     for (const n of ['google-chrome', 'BraveSoftware/Brave-Browser']) mkdirSync(join(casa, '.config', n), { recursive: true })
-    execFileSync('python3', [new URL('../motor/instalar.py', import.meta.url).pathname, '--solo-registro'], { env: { PATH: process.env.PATH, HOME: casa } })
+    execFileSync('python3', [new URL('../extension/motor/instalar.py', import.meta.url).pathname, '--solo-registro'], { env: { PATH: process.env.PATH, HOME: casa } })
     for (const n of ['google-chrome', 'BraveSoftware/Brave-Browser']) {
       const m = JSON.parse(readFileSync(join(casa, '.config', n, 'NativeMessagingHosts/com.keepit.json'), 'utf8'))
       assert.equal(m.name, 'com.keepit'); assert.equal(m.allowed_origins.length, 2); assert.ok(existsSync(m.path))

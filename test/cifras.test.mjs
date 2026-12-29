@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
-const C = createRequire(import.meta.url)('../cifras.js')
+const C = createRequire(import.meta.url)('../extension/cifras.js')
 const uno = (o, host) => C.extraer(JSON.stringify({ data: { lista: [{ node: o }] } }), host)[0]
 
 test('Instagram: cifras, fecha y el mayor archivo de cada hoja del carrusel', () => {

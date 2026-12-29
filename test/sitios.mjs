@@ -1,4 +1,4 @@
-// Prueba con internet: la extensión y el motor reales bajando un vídeo de cada web (antes: motor/instalar.bat).
+// Prueba con internet: la extensión y el motor reales bajando un vídeo de cada web (antes: extension/motor/instalar.bat).
 // Uso: PLAYWRIGHT_DIR=<carpeta con node_modules> node test/sitios.mjs [filtro]
 import { mkdtemp, rm, stat } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -24,7 +24,7 @@ const SITIOS = [
 const perfil = await mkdtemp(join(tmpdir(), 'copal-sitios-'))
 const ctx = await chromium.launchPersistentContext(perfil, {
   channel: 'msedge', headless: true, viewport: { width: 1280, height: 800 },
-  args: [`--disable-extensions-except=${RAIZ}`, `--load-extension=${RAIZ}`, '--disable-features=DisableLoadExtensionCommandLineSwitch', '--autoplay-policy=no-user-gesture-required'],
+  args: [`--disable-extensions-except=${RAIZ}/extension`, `--load-extension=${RAIZ}/extension`, '--disable-features=DisableLoadExtensionCommandLineSwitch', '--autoplay-policy=no-user-gesture-required'],
 })
 let bien = 0
 try {

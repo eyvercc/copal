@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises'
 import { join, extname, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..'), EXT = join(RAIZ, 'extension')
 const PUERTO = Number(process.argv[2] || 5299)
 const DATOS = resolve(process.argv[3] || join(RAIZ, 'test', 'datos.json'))
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' }
@@ -23,8 +23,8 @@ http.createServer(async (req, res) => {
   const ruta = new URL(req.url, 'http://x').pathname
   try {
     if (ruta === '/datos.json') return res.end(await readFile(DATOS))
-    const archivo = join(RAIZ, ruta === '/' ? 'panel.html' : ruta)
-    if (!archivo.startsWith(RAIZ)) throw new Error('fuera')
+    const archivo = join(EXT, ruta === '/' ? 'panel.html' : ruta)
+    if (!archivo.startsWith(EXT)) throw new Error('fuera')
     let cuerpo = await readFile(archivo)
     if (archivo.endsWith('panel.html')) cuerpo = String(cuerpo).replace('<script src="medios.js">', STUB + '<script src="medios.js">')
     res.setHeader('content-type', TIPOS[extname(archivo)] || 'application/octet-stream')

@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { paraTienda } from '../tienda.mjs'
 
-const leer = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')
+const leer = (f) => readFileSync(new URL(`../extension/${f}`, import.meta.url), 'utf8')
 const medios = (codigo) => { const module = { exports: {} }; new Function('module', codigo)(module); return module.exports }
 
 test('la edición de la tienda no baja de YouTube y la de la web, sí', () => {

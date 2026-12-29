@@ -10,7 +10,7 @@ import assert from 'node:assert/strict'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const { chromium } = createRequire(process.env.PLAYWRIGHT_DIR.replace(/[\\/]?$/, '/') + 'x.js')('playwright')
-const png = await readFile(join(RAIZ, 'iconos', 'copal-128.png'))
+const png = await readFile(join(RAIZ, 'extension/iconos', 'copal-128.png'))
 const TOTAL = 120
 const galeria = `<!doctype html><title>Galería</title><style>body{margin:0}#c{position:relative}.t{position:absolute;width:280px;height:280px}.t img{width:280px;height:240px;display:block}</style><div id="c"></div><script>
   const T = ${TOTAL}, c = document.getElementById('c'); let cargadas = 24
@@ -37,7 +37,7 @@ const perfilRed = `<!doctype html><title>Perfil</title><div id="r"></div><script
 const perfil = await mkdtemp(join(tmpdir(), 'copal-lote-'))
 const ctx = await chromium.launchPersistentContext(perfil, {
   channel: process.env.CANAL || 'msedge', headless: true, acceptDownloads: true, viewport: { width: 1280, height: 720 },
-  args: [`--disable-extensions-except=${RAIZ}`, `--load-extension=${RAIZ}`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
+  args: [`--disable-extensions-except=${RAIZ}/extension`, `--load-extension=${RAIZ}/extension`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
 })
 try {
   const pedidas = []
